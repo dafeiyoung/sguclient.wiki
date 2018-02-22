@@ -1,0 +1,62 @@
+此页面主要介绍OpenWrt路由器如何使用SGUClient进行拨号器。<br>
+首先，你需要一台可以刷OpenWrt操作系统的路由器。一般来说，搭载Atheros、MTK或Qualcomm处理器，且RAM大于等于32MB，ROM（Flash）大于4MB的路由器都可以运行OpenWrt（详见[OpenWrt支持列表](https://openwrt.org/supported_devices)）。当然了，一般来说你可以直接通过各种渠道购买能够刷OpenWrt的路由器而不需要自己动手制作。现在最便宜的OpenWrt路由器，在某宝上大概也就20多块钱还包邮（另外注意不要买到老化的）。<br>
+推荐使用Atheros或Qualcomm处理器的路由器（常见于TP-LINK品牌，某宝搜索“openwrt路由器”就可以找到），因为它们往往更加稳定。使用MTK处理器的路由器（例如斐讯K2或newifi mini）也可以，但请注意**OpenWrt在MTK处理器上可能有诸多的不稳定情况**。遇到不稳定的情况，请先思考一下是不是你的路由器（或者它的固件）有问题/不稳定（而不是怪罪SGUClient）。你可以试试换一个Atheros处理器的路由器（例如ar9341或ar9344处理器的路由器），并且给它刷上原版OpenWrt系统（从downloads.openwrt.org下载的才是原版）。
+<br>以上经验是笔者折腾了2年OpenWrt路由器的心得体会。爱信不信。
+
+## 一. 给路由器刷入OpenWrt系统
+推荐使用**原版**OpenWrt系统，从这里可以下载：[downloads.openwrt.org](downloads.openwrt.org) <br>
+不推荐使用各种国内修改版的OpenWrt，因为SGUClient使用OpenWrt原版SDK进行编译，在修改版的OpenWrt上不一定可以得到很好很稳定的表现。
+对于宿舍内上网，原版OpenWrt系统已经绰绰有余，并且原版OpenWrt的稳定性极好，适合长期稳定使用。
+<br>
+刷入OpenWrt的步骤，请自行上网百度对应型号的教程（推荐使用[Breed](http://www.right.com.cn/forum/thread-161906-1-1.html)刷入），这里不再赘述。
+<br>_*请注意刷机之后，可能有端口乱序的问题！_
+
+## 二. 获取SGUClient最新IPK安装包
+推荐使用现成的IPK安装包进行安装SGUClient；有能力的用户也可以自行编译。
+IPK在repository里已经提供（位于sguclient/ipks目录）。建议使用Git获取全部源代码包括IPK：<br>
+```Bash
+git clone https://github.com/dafeiyoung/sguclient.git
+```
+然后切换到sguclient/ipk目录，即可看到各个CPU架构对应的SGUClient IPK安装包（目前只提供2个架构的包，一般来说，市面上也就只有这两个架构的处理器比较流行，够用了）。
+
+## 三. 先在电脑官方拨号器上确认可以正常拨号
+相信我，把这么简单的问题放在这么靠前的位置，我也是很无奈。但不放又不行，所以，如果你并不自认为你绝对不会犯错误，请你认真看看这几句话。<br>
+SGUClient不是什么`网络破解器`更不能解决`欠费`、`密码错误`等问题。再加上太多太多人实在不知道自己的网络账号密码是什么。所以，请你在架设路由器之前，先在你的电脑上，使用官方拨号器拨号测试一下，确认真的可以拨号，真的可以上网。<br>
+简单来说，就是将你的电脑打开、网线插上，然后打开官方拨号器，**自己重新输入**内外网账号密码进行拨号测试（注意不是使用自动保存的账号密码，这就没意义了）。这是为了确保你真的是知道你的账号密码是什么。以上操作请多重复几次，确保你的网络稳定。
+<br>另外请确认你用你的账号密码，真的可以成功拨号上网。`把确认之后的账号密码写下来，等一下要用。`
+<br>还有请确认你真的是可以上网，并且速度正常（随便打开几个网页、测一下速这样的）。
+<br>
+<br>
+**请不要瞎猜`一定能拨号一定能上网`,请不要瞎猜你的账号密码！因为太多太多人实在是过于自信！**
+<br>
+<br>
+如果你拨号有错误、不能上网或者上网速度慢，请先通过联系网管报修等方法，先把网络修好了再考虑架设路由器。<br>
+<br>
+<br>
+**如果电脑官方拨号器都拨不上号，那么SGUClient是不可能拨号成功的！**
+<br>
+**上网速度慢、网页加载不出来这样的问题，SGUClient无法帮你解决！请找运营商！**
+<br>
+<br>
+以上常识请务必了解！
+
+## 四. 电脑连接路由器
+你需要一台运行Windows系统的电脑。将电脑，通过有线连接，或者WiFi连接等方式，连上路由器。
+
+## 五. 修改管理员密码（可选）
+部分固件（例如原版OpenWrt）需要手动修改管理员密码之后，才自动启用SSH。另外为了路由器的安全，也请你第一时间修改管理员密码（不建议和WiFi密码一样）。请打开192.168.1.1（路由器Web管理页面），然后按下图修改管理员密码。
+![OpenWrt修改管理员密码](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_changepwd.png)
+修改完成之后，请务必点击`保存&应用`。以后的每一步操作都要点击这个，请注意，以后不再重复说明。
+![保存应用](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_apply.png)
+
+## 六. 配置WiFi（可选）
+部分固件（例如原版OpenWrt）默认不启用WiFi。需要用户手动修改、启动。<br>
+请按下图修改WiFi：
+![OpenWrt设置WiFi](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupWifi.png)
+![OpenWrt设置WiFi2](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupWifi2.png)
+![OpenWrt设置WiFi3](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupWifi3.png)
+上面是配置2.4G信号。请通过同样的方法，配置5G信号（如果有的话）。
+
+## 七. 配置内网网卡
+请按照下图配置内网网卡。请记住你的内网网卡名字（和下图中不一定一样，请不要照抄结果）。
+![OpenWrt设置内网网卡](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces.png)
