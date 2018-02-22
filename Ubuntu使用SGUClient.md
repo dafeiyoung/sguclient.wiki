@@ -16,7 +16,7 @@ sudo apt-get install libpcap-dev
 ```
 
 ### 三. 编译SGUClient（可选）
-cd进入SGUClient Linux版本的目录
+cd进入SGUClient Linux版本源代码的目录
 ```Bash
 cd sguclient-linux
 ```
@@ -30,7 +30,7 @@ sudo make install
 ![SGUClient编译](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/make.png)
 
 ### 四. 查看有线网卡名
-准备步骤：请事先给你电脑的 `有线网卡` 填好韶关学院学校分配的内网IPv4地址（一般是192.168开头）。具体步骤请自行百度。并且插好网线（指的是学校宿舍墙上的网线，它需要连接到你的电脑有线网卡里），确保网络物理连接已经完备。**`请注意：若不填或错填IP地址，SGUClient将无法工作！`**<br>
+准备步骤：请事先给你电脑的 `有线网卡` 填好韶关学院学校分配的内网IPv4地址（一般是192.168开头）。具体步骤请自行百度。并且插好网线（指的是学校宿舍墙上的网线，它需要正确连接到你的电脑有线网卡里），确保网络物理连接已经完备。**`请注意：若不填或错填IP地址，SGUClient将无法工作！`**<br>
 然后查看你的有线网卡名。可以使用`ifconfig`命令。<br>
 如下图，`enp8s0`就是我的有线网卡名（你的不一定是这个，请不要照抄）。
 ![查看有线网卡名](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/ifconfig.png)
@@ -49,13 +49,13 @@ sudo sguclient -u 内网账号 -p 内网密码 -i 运营商类型 --device 有�
 `运营商类型`指的是实际的网络运营商类型，`D`表示中国电信，`Y`表示中国移动，请注意严格区分大小写。<br>
 `有线网卡名`指的是你在上一步查到的网卡名，例如`enp8s0`。<br>
 `内网IPv4地址`指的是学校提供的、你填在有线网卡上的IP地址，例如`192.168.12.34`。请注意此处填写的要和有线网卡里实际的一致。<br>
-`--random`是可选项，指的是在drcom认证时，使用随机UDP端口，从而有效避免61440端口被占用的情况。此选项仅在电信网时有效，移动网用户请勿使用此选项。<br>
+`--random`是可选项，指的是在电信drcom认证时，使用随机UDP端口，从而有效避免61440端口被占用的情况。此选项仅在电信网时有效，移动网用户请勿使用此选项。<br>
 <br>
-下面针对`电信网`给出一个完整的命令例子：
+下面针对`电信网用户`给出一个完整的命令例子：
 ```Bash
 sudo sguclient -u 14115012345 -p 111111 -i D --device enp8s0 --ip 192.168.12.34 --random
 ```
-下面针对`移动网`给出一个完整的命令例子：
+下面针对`移动网用户`给出一个完整的命令例子：
 ```Bash
 sudo sguclient -u test -p 8888 -i Y --device enp8s0 --ip 192.168.56.78
 ```
@@ -67,4 +67,11 @@ sudo sguclient -u test -p 8888 -i Y --device enp8s0 --ip 192.168.56.78
 此时，可以尝试ping网关，或者可以打开韶关学院教务管理系统（210.38.202.75或210.38.202.15）。如果能ping通网关，并且可以访问韶关学院教务管理系统（仅适用于韶关学院学生），则表示内网已经成功连接。<br>
 ![韶关学院教务管理系统](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/jwxt.png)
 <br>仅仅拨通内网，你是不可以上外网的（外网指的是互联网，例如百度、QQ和淘宝等，不是GFW外的意思）。
-<br>接下来，你可以使用PPPoE进行外网拨号连接。具体请自行百度，因为这些办法都是通用的了。
+<br>接下来，你可以使用PPPoE进行外网拨号连接。具体请自行百度。
+
+### 六. 设置PPPoE拨号连接
+仅仅拨通内网，你是不可以上外网的！
+仅仅拨通内网，你是不可以上外网的！
+仅仅拨通内网，你是不可以上外网的！<br>
+SGUClient只会替你拨通内网，而不会替你拨外网！所以你需要自己使用标准PPPoE进行外网拨号连接。具体操作请自行百度。<br>
+请注意，只有当内网成功拨通之后，才可以拨外网！
