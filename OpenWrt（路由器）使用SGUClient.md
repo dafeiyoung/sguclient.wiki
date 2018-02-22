@@ -152,4 +152,12 @@ opkg install 文件名
 配置好就是这样的：<br>
 ![SGUClient开机启动2](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupSGUClientAutoStart2.png)<br>
 
-## 十四. LuCI配置SGUClient
+## 十四. 重新启动路由器
+务必按照下面的步骤重新启动路由器，否则配置可能不会保存！<br>
+![重启路由器](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_reboot.png)<br>
+<br>
+<br>
+**重新启动路由器之后，应该就可以上网了。也可以看到路由器内外网都获取到IP了。**
+![成功上网](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_ConnectionOK.png)<br>
+<br>
+<br>
