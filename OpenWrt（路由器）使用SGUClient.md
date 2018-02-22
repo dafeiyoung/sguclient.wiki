@@ -80,14 +80,21 @@ _<br>**对于大多数情况：电信用户的外网账号一般是0751学号，
 全部改好后，如下图。
 ![OpenWrt设置外网网卡改好](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces9.png)
 
-## 九. 连接路由器终端
+## 九. 配置静态路由规则
+建议配置好静态路由规则，方便上内网。
+<br>**`注意：电信用户必须正确配置静态路由规则，不然会造成每隔23分钟准时掉线一次的现象！`**
+<br>请按下图的步骤配置静态路由规则。请注意图中的网关地址不可照抄，务必要换成你的网关地址。<br>
+![设置静态路由](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupStaticRoutes.png)<br>
+![设置静态路由2](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupStaticRoutes2.png)<br>
+
+## 十. 连接路由器终端
 使用`Putty`工具（P.S. 所有工具在QQ群里可以下载）连接路由器，按下图操作：<br>
 P.S. 开始之前，请确保电脑已经连上路由器。<br>
 ![Putty连接路由器](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty.png)<br>
 ![Putty连接路由器2](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty2.png)
 ![Putty连接路由器3](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty3.png)
 
-## 十. 上传IPK安装包到路由器
+## 十一. 上传IPK安装包到路由器
 使用`Winscp`工具将对应路由器处理器架构的IPK文件，传到路由器上。
 <br>请注意不要选错架构！
 <br>按下图的步骤上传文件。<br>
@@ -103,7 +110,7 @@ P.S. 开始之前，请确保电脑已经连上路由器。<br>
 ![Winscp上传文件7](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/winscp7.png)<br>
 ![Winscp上传文件](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/winscp8.png)<br>
 
-## 十一. 安装IPK安装包
+## 十二. 安装IPK安装包
 回到Putty界面，敲入命令：
 ```Bash
 ls
@@ -125,4 +132,24 @@ opkg install 文件名
 <br>
 ![Putty连接路由器8](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty8.png)<br>
 <br>
-如果安装时提示`incompatible with the architectures configured`，则可能是选IPK文件时选错了架构；也可能是：如果使用修改过的OpenWrt固件，可能需要[修改etc/opkg.conf](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty8.png)才可以安装。
+如果安装时提示`incompatible with the architectures configured`，则可能是选IPK文件时选错了架构；也可能是：如果使用修改过的OpenWrt固件，可能需要[修改etc/opkg.conf](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/winscp10.png)才可以安装。
+<br>
+<br>
+确认IPK已经安装好，就可以使用`rm`命令删除IPK安装包了。
+![rm删除ipk](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty9.png)<br>
+
+## 十三. LuCI配置SGUClient
+回到浏览器，按下图步骤可调出SGUClient LuCI配置页面。<br>
+<br>请严格按照图中说明进行配置。
+![LuCI配置SGUClient](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupSGUClientLuCI.png)<br>
+配置完成就是下图这样的
+![LuCI配置SGUClient2](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupSGUClientLuCI2.png)<br>
+<br>
+<br>
+接下来配置开机启动：<br>
+<br>_P.S. 下图点击“禁用”就是让SGUClient变为启用的意思。_
+![SGUClient开机启动](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupSGUClientAutoStart.png)<br>
+配置好就是这样的：<br>
+![SGUClient开机启动2](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupSGUClientAutoStart2.png)<br>
+
+## 十四. LuCI配置SGUClient
