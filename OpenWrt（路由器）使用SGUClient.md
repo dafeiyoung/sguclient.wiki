@@ -1,12 +1,12 @@
 此页面主要介绍OpenWrt路由器如何使用SGUClient进行拨号器。<br>
 首先，你需要一台可以刷OpenWrt操作系统的路由器。一般来说，搭载Atheros、MTK或Qualcomm处理器，且RAM大于等于32MB，ROM（Flash）大于4MB的路由器都可以运行OpenWrt（详见[OpenWrt支持列表](https://openwrt.org/supported_devices)）。当然了，一般来说你可以直接通过各种渠道购买能够刷OpenWrt的路由器而不需要自己动手制作。现在最便宜的OpenWrt路由器，在某宝上大概也就20多块钱还包邮（需要注意的不要买到老化不稳定的）。<br>
 推荐使用Atheros或Qualcomm处理器的路由器（常见于TP-LINK品牌，某宝搜索“openwrt路由器”就可以找到），因为它们往往更加稳定。使用MTK处理器的路由器（例如斐讯K2或newifi mini）也可以，但请注意**OpenWrt在MTK处理器上可能有诸多的不稳定情况**。遇到不稳定的情况，请先思考一下是不是你的路由器（或者它的固件）有问题/不稳定（而不是第一时间怪罪SGUClient）。你可以试试换一个Atheros处理器的路由器（例如ar9341或ar9344处理器的路由器），并且给它刷上原版OpenWrt系统（从downloads.openwrt.org下载的才是原版）。
-<br>以上经验是笔者折腾了2年OpenWrt路由器的心得体会。爱信不信。
+<br>以上是笔者折腾了2年OpenWrt路由器的心得体会。爱信不信。
 
 ## 一. 给路由器刷入OpenWrt系统
 推荐使用**原版**OpenWrt系统，从这里可以下载：[downloads.openwrt.org](downloads.openwrt.org) <br>
 不推荐使用各种国内修改版的OpenWrt，因为SGUClient使用OpenWrt原版SDK进行编译，在修改版的OpenWrt上不一定可以得到很好很稳定的表现。
-对于宿舍内上网，原版OpenWrt系统已经绰绰有余，并且原版OpenWrt的稳定性极好，适合长期稳定使用。<br>
+另外，对于宿舍内上网，原版OpenWrt系统已经绰绰有余。并且原版OpenWrt的稳定性极好，适合长期稳定使用。<br>
 <br>
 <br>
 刷入OpenWrt的步骤，请自行上网百度对应型号的教程（推荐使用[Breed](http://www.right.com.cn/forum/thread-161906-1-1.html)刷入），这里不再赘述。
@@ -14,7 +14,7 @@
 
 ## 二. 获取SGUClient最新IPK安装包
 推荐使用现成的IPK安装包进行安装SGUClient；有能力的用户也可以自行编译。
-IPK在repository里已经提供（位于sguclient/ipks目录）。建议使用Git获取全部源代码包括IPK：<br>
+IPK在repository里已经提供（位于sguclient/ipks目录）。建议使用Git获取全部源代码和IPK：<br>
 ```Bash
 git clone https://github.com/dafeiyoung/sguclient.git
 ```
@@ -23,7 +23,7 @@ git clone https://github.com/dafeiyoung/sguclient.git
 ## 三. 先在电脑官方拨号器上确认可以正常拨号
 相信我，把这么简单的问题放在这么靠前的位置，我也是很无奈。但不放又不行，所以，如果你并不自认为你绝对不会犯错误，请你认真看看这几句话。<br>
 SGUClient不是什么`网络破解器`更不能解决`欠费`、`密码错误`等问题。再加上太多太多人实在不知道自己的网络账号密码是什么。所以，请你在架设路由器之前，先在你的电脑上，使用官方拨号器拨号测试一下，确认真的可以拨号，真的可以上网。<br>
-简单来说，就是将你的电脑打开、网线插上、填好IP地址，然后打开官方拨号器，**自己重新输入**内外网账号密码进行拨号测试（注意不是使用自动保存的账号密码，这就没意义了）。这是为了确保你真的是知道你的IP地址、账号密码是什么。以上操作请多重复几次，确保你的网络稳定。
+简单来说，就是将你的电脑打开、网线插上、填好IP地址，然后打开官方拨号器，**自己重新输入**内外网账号密码进行拨号测试（注意不是使用自动保存的账号密码，这就没意义了）。这是为了确保你真的是知道你的IP地址、账号密码是什么。以上操作请多重复几次，确保你的网络是稳定的。
 <br>另外请确认你用你的IP地址和账号密码，真的可以成功拨号上网。`把确认之后的IP和账号密码写下来，等一下要用。`
 <br>还有请确认你真的是可以上网，并且速度正常（随便打开几个网页、测一下速这样的）。
 <br>
@@ -68,7 +68,7 @@ SGUClient不是什么`网络破解器`更不能解决`欠费`、`密码错误`�
 <br>_**你也可以直接申请网管解绑（仅限电信用户），那么电信用户也可以跳过此步（但不推荐这种做法）_
 ![OpenWrt设置内网网卡4](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces4.png)
 下图确保修改已经生效。<br>
-_P.S. 部分路由器需要手动重启（不可直接断电）后方可生效。另外，斐讯K2等mt7620处理器的路由器，如果使用闭源无线驱动版本的固件，会导致无法克隆MAC的问题（此时你可以在Breed里修改，但Breed里修改后必须在Breed里恢复默认设置并重启后才会生效）。_
+_P.S. 部分路由器需要手动重启（不可直接断电）后方可生效。另外，斐讯K2等mt7620处理器的路由器，如果使用闭源无线驱动版本的固件，可能会导致无法克隆MAC的问题（此时你可以在Breed里修改，但Breed里修改后必须在Breed里恢复默认设置并重启后才会生效）。_
 ![OpenWrt设置内网网卡5](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces5.png)
 
 ## 八. 配置外网网卡
@@ -104,7 +104,7 @@ P.S. 开始之前，请确保电脑已经连上路由器。<br>
 ![Winscp上传文件2](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/winscp2.png)<br>
 ![Winscp上传文件3](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/winscp3.png)<br>
 ![Winscp上传文件4](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/winscp4.png)<br>
-下图错误可能会多次出现，但不影响使用。每次遇到它，点“确定”即可。
+下图错误可能会多次出现，但不影响使用。当每次遇到它时，点“确定”即可。
 ![Winscp上传文件5](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/winscp5.png)<br>
 上传IPK文件<br>
 ![Winscp上传文件6](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/winscp6.png)<br>
@@ -158,7 +158,7 @@ opkg install 文件名
 ![重启路由器](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_reboot.png)<br>
 <br>
 <br>
-**重新启动路由器之后，应该就可以上网了。也可以看到路由器内外网都获取到IP了。**
+重新启动路由器之后，应该就可以上网了。也可以看到路由器内外网都获取到IP了。
 ![成功上网](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_ConnectionOK.png)<br>
 <br>
 <br>
