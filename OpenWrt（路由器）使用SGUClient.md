@@ -22,12 +22,12 @@ git clone https://github.com/dafeiyoung/sguclient.git
 ## 三. 先在电脑官方拨号器上确认可以正常拨号
 相信我，把这么简单的问题放在这么靠前的位置，我也是很无奈。但不放又不行，所以，如果你并不自认为你绝对不会犯错误，请你认真看看这几句话。<br>
 SGUClient不是什么`网络破解器`更不能解决`欠费`、`密码错误`等问题。再加上太多太多人实在不知道自己的网络账号密码是什么。所以，请你在架设路由器之前，先在你的电脑上，使用官方拨号器拨号测试一下，确认真的可以拨号，真的可以上网。<br>
-简单来说，就是将你的电脑打开、网线插上，然后打开官方拨号器，**自己重新输入**内外网账号密码进行拨号测试（注意不是使用自动保存的账号密码，这就没意义了）。这是为了确保你真的是知道你的账号密码是什么。以上操作请多重复几次，确保你的网络稳定。
-<br>另外请确认你用你的账号密码，真的可以成功拨号上网。`把确认之后的账号密码写下来，等一下要用。`
+简单来说，就是将你的电脑打开、网线插上、填好IP地址，然后打开官方拨号器，**自己重新输入**内外网账号密码进行拨号测试（注意不是使用自动保存的账号密码，这就没意义了）。这是为了确保你真的是知道你的IP地址、账号密码是什么。以上操作请多重复几次，确保你的网络稳定。
+<br>另外请确认你用你的IP地址和账号密码，真的可以成功拨号上网。`把确认之后的IP和账号密码写下来，等一下要用。`
 <br>还有请确认你真的是可以上网，并且速度正常（随便打开几个网页、测一下速这样的）。
 <br>
 <br>
-**请不要瞎猜`一定能拨号一定能上网`,请不要瞎猜你的账号密码！因为太多太多人实在是过于自信！**
+**请不要瞎猜`一定能拨号一定能上网`,请不要瞎猜你的IP地址账号密码！因为太多太多人实在是过于自信！**
 <br>
 <br>
 如果你拨号有错误、不能上网或者上网速度慢，请先通过联系网管报修等方法，先把网络修好了再考虑架设路由器。<br>
@@ -60,3 +60,69 @@ SGUClient不是什么`网络破解器`更不能解决`欠费`、`密码错误`�
 ## 七. 配置内网网卡
 请按照下图配置内网网卡。请记住你的内网网卡名字（和下图中不一定一样，请不要照抄结果）。
 ![OpenWrt设置内网网卡](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces.png)
+![OpenWrt设置内网网卡2](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces2.png)
+下图中正确填入你的内网IP地址（就是你拨号电脑的IP地址）。尤其请不要照抄图中数据。
+![OpenWrt设置内网网卡3](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces3.png)
+下图是克隆MAC地址（**移动用户可跳过此步**，但电信用户由于有绑定所以必须要克隆MAC）。请正确填入你拨号电脑的有线网卡的MAC地址。请注意是你拨号电脑的有线网卡的MAC地址。第一请确保数据是从你的拨号电脑上采集而来，而不是从其他电脑上采集来的。第二请确保是用来拨号的那个有线网卡，不要看错网卡。最后尤其请不要照抄图中数据。
+<br>_**你也可以直接申请网管解绑（仅限电信用户），那么电信用户也可以跳过此步（但不推荐这种做法）_
+![OpenWrt设置内网网卡4](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces4.png)
+下图确保修改已经生效。<br>
+_P.S. 部分路由器需要手动重启（不可直接断电）后方可生效。另外，斐讯K2等mt7620处理器的路由器，如果使用闭源无线驱动版本的固件，会导致无法克隆MAC的问题（此时你可以在Breed里修改，但Breed里修改后必须在Breed里恢复默认设置并重启后才会生效）。_
+![OpenWrt设置内网网卡5](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces5.png)
+
+## 八. 配置外网网卡
+按下图，配置外网网卡。
+![OpenWrt设置外网网卡](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces6.png)
+![OpenWrt设置外网网卡2](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces7.png)
+填入外网账号密码。请确认无误后再填进去。如果有疑问请去弄清楚，不要瞎猜。尤其请不要照抄图中数据。
+_<br>**对于大多数情况：电信用户的外网账号一般是0751学号，密码手机长号。移动用户外网账号一般是手机长号@139.gd，密码是用户设置的或默认密码512000。但是并不一定。所以，请以实际为准。如果你不知道，就去弄清楚，切勿瞎猜给自己造成麻烦。_
+![OpenWrt设置外网网卡3](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces8.png)
+全部改好后，如下图。
+![OpenWrt设置外网网卡改好](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces9.png)
+
+## 九. 连接路由器终端
+使用`Putty`工具（P.S. 所有工具在QQ群里可以下载）连接路由器，按下图操作：<br>
+P.S. 开始之前，请确保电脑已经连上路由器。<br>
+![Putty连接路由器](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty.png)<br>
+![Putty连接路由器2](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty2.png)
+![Putty连接路由器3](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty3.png)
+
+## 十. 上传IPK安装包到路由器
+使用`Winscp`工具将对应路由器处理器架构的IPK文件，传到路由器上。
+<br>请注意不要选错架构！
+<br>按下图的步骤上传文件。<br>
+P.S. 开始之前，请确保电脑已经连上路由器。<br>
+![Winscp上传文件](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/winscp.png)<br>
+![Winscp上传文件2](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/winscp2.png)<br>
+![Winscp上传文件3](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/winscp3.png)<br>
+![Winscp上传文件4](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/winscp4.png)<br>
+下图错误可能会多次出现，但不影响使用。每次遇到它，点“确定”即可。
+![Winscp上传文件5](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/winscp5.png)<br>
+上传IPK文件<br>
+![Winscp上传文件6](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/winscp6.png)<br>
+![Winscp上传文件7](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/winscp7.png)<br>
+![Winscp上传文件](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/winscp8.png)<br>
+
+## 十一. 安装IPK安装包
+回到Putty界面，敲入命令：
+```Bash
+ls
+```
+应该可以看到下图所示的文件（文件名可能稍有不同）。<br>
+![Putty连接路由器4](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty4.png)<br>
+使用opkg命令进行安装：<br>
+```Bash
+opkg install 文件名
+```
+![Putty连接路由器5](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty5.png)<br>
+请注意SGUClient需要放在最后安装。<br>
+
+装SGUClient时如果遇到127错误，可以忽略。这个错误不影响使用。
+<br>
+<br>
+**装好后，敲入`sguclient`命令应该可以看到`Error: NO Username or Password promoted.`，这表示SGUClient已经成功安装。**
+<br>
+<br>
+![Putty连接路由器8](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty8.png)<br>
+<br>
+如果安装时提示`incompatible with the architectures configured`，则可能是选IPK文件时选错了架构；也可能是：如果使用修改过的OpenWrt固件，可能需要[修改etc/opkg.conf](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty8.png)才可以安装。
