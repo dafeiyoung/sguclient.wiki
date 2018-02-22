@@ -6,7 +6,8 @@
 ## 一. 给路由器刷入OpenWrt系统
 推荐使用**原版**OpenWrt系统，从这里可以下载：[downloads.openwrt.org](downloads.openwrt.org) <br>
 不推荐使用各种国内修改版的OpenWrt，因为SGUClient使用OpenWrt原版SDK进行编译，在修改版的OpenWrt上不一定可以得到很好很稳定的表现。
-对于宿舍内上网，原版OpenWrt系统已经绰绰有余，并且原版OpenWrt的稳定性极好，适合长期稳定使用。
+对于宿舍内上网，原版OpenWrt系统已经绰绰有余，并且原版OpenWrt的稳定性极好，适合长期稳定使用。<br>
+<br>
 <br>
 刷入OpenWrt的步骤，请自行上网百度对应型号的教程（推荐使用[Breed](http://www.right.com.cn/forum/thread-161906-1-1.html)刷入），这里不再赘述。
 <br>_*请注意刷机之后，可能有端口乱序的问题！_
