@@ -1,7 +1,7 @@
 此页面主要叙述如何在Ubuntu x86/x64系统中使用SGUClient进行韶关学院校园网拨号认证。本文以Deepin系统(x64)作为举例。理论上其他发行版的Linux只要稍改变步骤，亦可使用。请注意Linux版本的SGUClient拨号器目前是没有GUI的。
 
 ##  一. 获取SGUClient最新源代码或二进制文件
-你可以通过源代码自行编译得到SGUClient的可执行文件（推荐），也可以**直接**在SGUClient的Linux版本源代码目录下（sguclient/sguclient-linux）找到已经编译好的SGUClient二进制文件（该二进制文件使用Deepin x64系统编译）。注意直接得到的编译好的二进制文件，只能在Ubuntu i686平台上使用。如果你使用其他平台，请通过源代码编译的方式得到SGUClient的二进制文件。<br>
+你可以通过源代码自行编译得到SGUClient的可执行文件（推荐），也可以**直接**在SGUClient的Linux版本源代码目录下（sguclient/sguclient-linux）找到已经编译好的SGUClient二进制文件（该二进制文件使用Deepin x64系统编译）。注意直接得到的编译好的二进制文件，只能在Ubuntu i686平台上运行。如果你使用其他平台，请通过源代码编译的方式得到SGUClient的二进制文件。<br>
 无论如何，你需要先获取SGUClient的最新源代码。推荐使用Git：<br>
 ```Bash
 git clone https://github.com/dafeiyoung/sguclient.git
@@ -38,7 +38,7 @@ sudo make install
 
 
 ## 五. 运行
-在任意位置打开终端，输入`sudo sguclient`（如果是直接使用二进制文件，则先切换到二进制文件所在目录sguclient/sguclient-linux，然后输入`sudo ./sguclient`命令）可看到`Error: NO Username or Password promoted.`，则表示SGUClient已经成功安装。<br>
+在任意位置打开终端，输入`sudo sguclient`_（如果是直接使用二进制文件，则先切换到二进制文件所在目录sguclient/sguclient-linux，然后输入`sudo ./sguclient`命令）_可看到`Error: NO Username or Password promoted.`，则表示SGUClient已经成功安装。<br>
 接下来调用SGUClient进行校园网拨号认证。使用以下命令调用SGUClient：
 ```Bash
 sudo sguclient -u 内网账号 -p 内网密码 -i 运营商类型 --device 有线网卡名 --ip 内网IPv4地址 --random
