@@ -47,7 +47,7 @@ SGUClient不是什么`网络破解器`更不能解决`欠费`、`密码错误`�
 ## 五. 修改管理员密码（可选）
 部分固件（例如原版OpenWrt）需要手动修改管理员密码之后，才自动启用SSH。另外为了路由器的安全，也请你第一时间修改管理员密码（不建议和WiFi密码一样）。请打开192.168.1.1（路由器Web管理页面），然后按下图修改管理员密码。
 ![OpenWrt修改管理员密码](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_changepwd.png)
-修改完成之后，请务必点击`保存&应用`。以后的每一步操作都要点击这个，请注意，以后不再重复说明。
+修改完成之后，请务必点击`保存&应用`。以后的每一步操作都要点击这个，请注意，以后不再重复说明。<br>
 ![保存应用](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_apply.png)
 
 ## 六. 配置WiFi（可选）
