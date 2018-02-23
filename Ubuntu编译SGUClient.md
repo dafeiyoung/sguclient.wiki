@@ -1,5 +1,5 @@
 此页面主要叙述如何使用源代码编译SGUClient，以得到各种系统平台可用的SGUClient二进制文件。
-<br>如果你需要交叉编译OpenWrt上使用的SGUClient，请参考 交叉编译SGUClient For OpenWrt。
+<br>如果你需要交叉编译OpenWrt路由器上使用的SGUClient，请参考 交叉编译SGUClient For OpenWrt。
 
 ## 一. 获取SGUClient最新源代码
 你需要先获取SGUClient的最新源代码。推荐使用Git：<br>
