@@ -60,6 +60,7 @@ sudo sguclient -u 14115012345 -p 111111 -i D --device enp8s0 --ip 192.168.12.34 
 ```Bash
 sudo sguclient -u test -p 8888 -i Y --device enp8s0 --ip 192.168.56.78
 ```
+<br>**P.S. 更多选项，请在终端键入`sudo sguclient --help`进行查看:)**<br><br>
 如果输入无误，则可以看到如下的拨号进度：<br>
 ![Ubuntu下SGUClient拨号](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/look_ubuntu2.png)<br>
 在上图中，请确认你的MAC地址、IP地址和MASK地址这三项有无错误。如果有识别错误（数据不正确或空白），则无法完成拨号。<br>
