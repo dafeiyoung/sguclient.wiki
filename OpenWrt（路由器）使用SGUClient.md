@@ -174,9 +174,17 @@ opkg install 文件名
 ![重启路由器](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_reboot.png)<br>
 <br>
 <br>
-重新启动路由器之后，应该就可以上网了。也可以看到路由器内外网都获取到IP了。
+重新启动路由器之后，**`等待2-5分钟`**，应该就可以上网了。也可以看到路由器内外网都获取到IP了。
 ![成功上网](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_ConnectionOK.png)<br>
 <br>
 <br>
 
 **如果在配置中遇到问题，可以参考 [故障排除](https://github.com/dafeiyoung/sguclient/wiki/%E6%95%85%E9%9A%9C%E6%8E%92%E9%99%A4)**
+
+## **另一种方式配置SGUClient（可选）
+除了LuCI页面配置SGUClient的办法之外，你还可以采用crontabs自动调用的方式配置SGUClient。这种办法更稳定，但仅建议非新手使用这种办法。
+<br>开始之前，请保证已经在LuCI配置页面禁用SGUClient、已经禁止SGUClient开机自启。这是为了避免冲突。
+<br>
+<br>
+然后编辑sguclient\sguclient-OpenWrt-LuCI\root这个文件，将拨号命令（请参考 [Ubuntu使用SGUClient](https://github.com/dafeiyoung/sguclient/wiki/Ubuntu%E4%BD%BF%E7%94%A8SGUClient)）替换成你自己的拨号命令。其他内容请不要改。
+<br>改好后，将sguclient\sguclient-OpenWrt-LuCI\root这个文件传到路由器\etc\crontabs目录，然后重启路由器即可。
