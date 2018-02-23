@@ -1,5 +1,5 @@
 此页面主要介绍OpenWrt路由器如何使用SGUClient进行拨号器。<br>
-首先，你需要一台可以刷OpenWrt操作系统的路由器。一般来说，搭载Atheros、MTK或Qualcomm处理器，且RAM大于等于32MB，ROM（Flash）大于4MB的路由器都可以运行OpenWrt（详见[OpenWrt支持列表](https://openwrt.org/supported_devices)）。当然了，一般来说你可以直接通过各种渠道购买能够刷OpenWrt的路由器而不需要自己动手制作。现在最便宜的OpenWrt路由器，在某宝上大概也就20多块钱还包邮（需要注意的不要买到老化不稳定的）。<br>
+首先，你需要一台可以刷OpenWrt操作系统的路由器。一般来说，搭载Atheros、MTK或Qualcomm处理器，且RAM大于等于32MB，ROM（Flash）大于等于4MB的路由器都可以运行OpenWrt（详见[OpenWrt支持列表](https://openwrt.org/supported_devices)）。当然了，一般来说你可以直接通过各种渠道购买能够刷OpenWrt的路由器而不需要自己动手制作。现在最便宜的OpenWrt路由器，在某宝上大概也就20多块钱还包邮（需要注意的不要买到老化不稳定的）。<br>
 **推荐使用Atheros或Qualcomm处理器的路由器**（常见于TP-LINK品牌，某宝搜索“openwrt路由器”就可以找到），因为它们往往更加稳定。使用MTK处理器的路由器（例如斐讯K2或newifi mini）也可以，但请注意**OpenWrt在MTK处理器上可能有诸多的不稳定情况**。遇到不稳定的情况，请先思考一下是不是你的路由器（或者它的固件）有问题/不稳定（而不是第一时间怪罪SGUClient）。你可以试试换一个Atheros处理器的路由器（例如ar9341或ar9344处理器的路由器），并且给它刷上原版OpenWrt系统（从downloads.openwrt.org下载的才是原版）。
 <br>以上是笔者折腾了2年OpenWrt路由器的心得体会。爱信不信。
 
@@ -24,7 +24,6 @@ git clone https://github.com/dafeiyoung/sguclient.git
 然后切换到sguclient/ipk目录，即可看到各个CPU架构对应的SGUClient IPK安装包（目前只提供2个架构的包，一般来说，市面上也就只有这两个架构的处理器比较流行，够用了）。
 
 ## 三. 先在电脑官方拨号器上确认可以正常拨号
-相信我，把这么简单的问题放在这么靠前的位置，我也是很无奈。但不放又不行，所以，如果你并不自认为你绝对不会犯错误，请你认真看看这几句话。<br>
 SGUClient不是什么`网络破解器`更不能解决`欠费`、`密码错误`等问题。再加上太多太多人实在不知道自己的网络账号密码是什么。所以，请你**在架设路由器之前，先在你的电脑上，使用官方拨号器拨号测试一下，确认真的可以拨号，真的可以上网。**<br>
 <br>
 <br>
@@ -96,7 +95,9 @@ _<br>**对于大多数情况：电信用户的外网账号一般是0751学号，
 
 ## 九. 配置静态路由规则
 建议配置好静态路由规则，方便上内网。
+<br>
 <br>**`注意：电信用户必须正确配置静态路由规则，不然会造成每隔23分钟准时掉线一次的现象！`**
+<br>
 <br>请按下图的步骤配置静态路由规则。请注意图中的网关地址不可照抄，务必要换成你的网关地址。<br>
 ![设置静态路由](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupStaticRoutes.png)<br>
 ![设置静态路由2](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupStaticRoutes2.png)<br>
