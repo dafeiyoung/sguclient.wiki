@@ -56,7 +56,7 @@ SGUClient不是什么`网络破解器`更不能解决`欠费`、`密码错误`�
 <br>
 ![路由器接线](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/connectRouter.png)
 <br>
-<br>**另外请注意：路由器刷机后，可能会有端口乱序问题，即实际上WAN口不再是原来的WAN口，实际上LAN口不再是原来的LAN口。**
+<br>**另外请注意：路由器刷机后，可能会有端口乱序问题，即实际上WAN口可能不再是原来的WAN口，实际上LAN口可能不再是原来的LAN口。**
 
 ## 五. 修改管理员密码（可选）
 部分固件（例如原版OpenWrt）需要手动修改管理员密码之后，才自动启用SSH。另外为了路由器的安全，也请你第一时间修改管理员密码（不建议和WiFi密码一样）。请打开192.168.1.1（路由器Web管理页面），然后按下图修改管理员密码。
