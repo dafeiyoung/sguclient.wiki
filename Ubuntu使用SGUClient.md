@@ -30,7 +30,7 @@ sudo make install
 ![SGUClient编译](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/make.png)
 
 ## 四. 查看有线网卡名
-准备步骤：请事先给你电脑的 `有线网卡` 填好韶关学院学校分配的内网IPv4地址（一般是192.168开头）。具体步骤请自行百度。并且插好网线（指的是学校宿舍墙上的网线，它需要正确连接到你的电脑有线网卡里），确保网络物理连接已经完备。**`请注意：若不填或错填IP地址，SGUClient将无法工作！`**<br>
+准备步骤：请事先给你电脑的 `有线网卡` 填好韶关学院学校分配的内网IPv4地址（一般是192.168开头）。具体步骤请自行百度。并且插好网线（指的是学校宿舍墙上的网线，它需要正确连接到你的电脑有线网卡里），确保网络物理连接已经完备。**`请注意：若不填或错填IP地址，SGUClient将无法工作！即使是移动用户，也必须要正确填好IP！`**<br>
 然后查看你的有线网卡名。可以使用`ifconfig`命令。<br>
 如下图，`enp8s0`就是我的有线网卡名（你的不一定是这个，请不要照抄）。
 ![查看有线网卡名](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/ifconfig.png)
