@@ -77,3 +77,5 @@ sudo sguclient -u test -p 8888 -i Y --device enp8s0 --ip 192.168.56.78
 仅仅拨通内网，你是不可以上外网的！<br>
 SGUClient只会替你拨通内网，而不会替你拨外网！所以你需要自己使用标准PPPoE进行外网拨号连接。具体操作请自行百度。<br>
 请注意，只有当内网成功拨通之后，才可以拨外网！
+
+**如果在配置中遇到问题，可以参考 [故障排除](https://github.com/dafeiyoung/sguclient/wiki/%E6%95%85%E9%9A%9C%E6%8E%92%E9%99%A4)**
