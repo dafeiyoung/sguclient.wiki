@@ -30,7 +30,7 @@ sudo make install
 ![SGUClient编译](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/make.png)
 
 ## 四. 查看有线网卡名
-准备步骤：请事先给你电脑的 `有线网卡` 填好韶关学院学校分配的内网IPv4地址（一般是192.168开头）。具体步骤请自行百度。并且插好网线（指的是学校宿舍墙上的网线，它需要正确连接到你的电脑有线网卡里），确保网络物理连接已经完备。**`请注意：若不填或错填IP地址，SGUClient将无法工作！`**<br>
+准备步骤：请事先给你电脑的 `有线网卡` 填好韶关学院学校分配的内网IPv4地址（一般是192.168开头）。具体步骤请自行百度。并且插好网线（指的是学校宿舍墙上的网线，它需要正确连接到你的电脑有线网卡里），确保网络物理连接已经完备。**`请注意：若不填或错填IP地址，SGUClient将无法工作！即使是移动用户，也必须要正确填好IP！`**<br>
 然后查看你的有线网卡名。可以使用`ifconfig`命令。<br>
 如下图，`enp8s0`就是我的有线网卡名（你的不一定是这个，请不要照抄）。
 ![查看有线网卡名](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/ifconfig.png)
@@ -60,6 +60,7 @@ sudo sguclient -u 14115012345 -p 111111 -i D --device enp8s0 --ip 192.168.12.34 
 ```Bash
 sudo sguclient -u test -p 8888 -i Y --device enp8s0 --ip 192.168.56.78
 ```
+<br>**P.S. 更多选项，请在终端键入`sudo sguclient --help`进行查看:)**<br><br>
 如果输入无误，则可以看到如下的拨号进度：<br>
 ![Ubuntu下SGUClient拨号](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/look_ubuntu2.png)<br>
 在上图中，请确认你的MAC地址、IP地址和MASK地址这三项有无错误。如果有识别错误（数据不正确或空白），则无法完成拨号。<br>
