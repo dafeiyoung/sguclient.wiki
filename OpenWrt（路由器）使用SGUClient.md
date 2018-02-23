@@ -178,3 +178,5 @@ opkg install 文件名
 ![成功上网](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_ConnectionOK.png)<br>
 <br>
 <br>
+
+**如果在配置中遇到问题，可以参考 [故障排除](https://github.com/dafeiyoung/sguclient/wiki/%E6%95%85%E9%9A%9C%E6%8E%92%E9%99%A4)**
