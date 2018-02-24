@@ -1,5 +1,5 @@
 此页面主要介绍OpenWrt路由器如何使用SGUClient进行拨号器。<br>
-首先，你需要一台可以刷OpenWrt操作系统的路由器。一般来说，搭载Atheros、MTK或Qualcomm处理器，且RAM大于等于32MB，ROM（Flash）大于等于4MB的路由器都可以运行OpenWrt（详见[OpenWrt支持列表](https://openwrt.org/supported_devices)）。当然了，一般来说你可以直接通过各种渠道购买能够刷OpenWrt的路由器而不需要自己动手制作。现在最便宜的OpenWrt路由器，在某宝上大概也就20多块钱还包邮（需要注意的不要买到老化不稳定的）。<br>
+首先，你需要一台可以刷OpenWrt操作系统的路由器。一般来说，搭载Atheros、MTK或Qualcomm处理器，且RAM大于等于32MB，ROM（Flash）大于等于4MB的路由器都可以运行OpenWrt（详见[OpenWrt支持列表](https://openwrt.org/supported_devices)）。当然了，一般来说你可以直接通过各种渠道购买能够刷OpenWrt的路由器而不需要自己动手制作。现在最便宜的OpenWrt路由器，在某宝上大概也就20多块钱还包邮（需要注意的是，不要买到老化不稳定的）。<br>
 **推荐使用Atheros或Qualcomm处理器的路由器**（常见于TP-LINK品牌，某宝搜索“openwrt路由器”就可以找到），因为它们往往更加稳定。使用MTK处理器的路由器（例如斐讯K2或newifi mini）也可以，但请注意**OpenWrt在MTK处理器上可能有诸多的不稳定情况**。遇到不稳定的情况，请先思考一下是不是你的路由器（或者它的固件）有问题/不稳定（而不是第一时间怪罪SGUClient）。你可以试试换一个Atheros处理器的路由器（例如ar9341或ar9344处理器的路由器），并且给它刷上原版OpenWrt系统（从downloads.openwrt.org下载的才是原版）。
 <br>以上是笔者折腾了2年OpenWrt路由器的心得体会。爱信不信。
 
