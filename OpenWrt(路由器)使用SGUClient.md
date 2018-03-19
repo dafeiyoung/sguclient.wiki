@@ -149,7 +149,7 @@ opkg install 文件名
 <br>
 ![Putty连接路由器8](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty8.png)<br>
 <br>
-如果安装时提示`incompatible with the architectures configured`，则可能是选IPK文件时选错了架构；也可能是：如果使用修改过的OpenWrt固件，可能需要[修改etc/opkg.conf](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/winscp10.png)才可以安装。
+如果安装时提示`incompatible with the architectures configured`，则可能是选IPK文件时选错了架构；也可能是：如果使用修改过的OpenWrt固件，可能需要[修改etc/opkg.conf(链接仅适用于mt7620)](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/winscp10.png)才可以安装。
 <br>
 <br>
 确认IPK已经安装好，就可以使用`rm`命令删除IPK安装包了。
