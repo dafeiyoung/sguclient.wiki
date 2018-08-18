@@ -42,7 +42,7 @@ sudo make install
 _P.S. 如果是直接使用二进制文件，则是先切换到二进制文件所在目录sguclient/sguclient-linux，然后输入`sudo ./sguclient`命令。_<br>
 接下来调用SGUClient进行校园网拨号认证。使用以下命令调用SGUClient：
 ```Bash
-sudo sguclient -u 内网账号 -p 内网密码 -i 运营商类型 --device 有线网卡名 --ip 内网IPv4地址 --random
+sudo sguclient -u 内网账号 -p 内网密码 -i 运营商类型 --device 有线网卡名 --ip 内网IPv4地址
 ```
 具体说明（针对韶关学院校园网来说）：<br>
 `内网账号`指的是校园网账号，电信用户一般是11位学号（例如14115012345），移动用户可以用`test`。<br>
@@ -54,7 +54,7 @@ sudo sguclient -u 内网账号 -p 内网密码 -i 运营商类型 --device 有�
 <br>
 下面针对`电信网用户`给出一个完整的命令例子：
 ```Bash
-sudo sguclient -u 14115012345 -p 111111 -i D --device enp8s0 --ip 192.168.12.34 --random
+sudo sguclient -u 14115012345 -p 111111 -i D --device enp8s0 --ip 192.168.12.34
 ```
 下面针对`移动网用户`给出一个完整的命令例子：
 ```Bash
