@@ -1,12 +1,12 @@
 此页面主要介绍OpenWrt路由器如何使用SGUClient进行拨号。<br>
 首先，你需要一台可以刷OpenWrt操作系统的路由器。一般来说，搭载Atheros、MTK或Qualcomm处理器，且RAM大于等于32MB，ROM（Flash）大于等于4MB的路由器都可以运行OpenWrt（详见[OpenWrt支持列表](https://openwrt.org/supported_devices)）。当然了，一般来说你可以直接通过各种渠道购买能够刷OpenWrt的路由器而不需要自己动手制作。现在最便宜的OpenWrt路由器，在某宝上大概也就20多块钱还包邮（需要注意的是，不要买到老化不稳定的）。<br>
-**推荐使用Atheros或Qualcomm处理器的路由器**（常见于TP-LINK品牌，某宝搜索“openwrt路由器”就可以找到），因为它们往往更加稳定。使用MTK处理器的路由器（例如斐讯K2或newifi mini）也可以，但请注意**OpenWrt在MTK处理器上可能有诸多的不稳定情况**。遇到不稳定的情况，请先思考一下是不是你的路由器（或者它的固件）有问题/不稳定（而不是第一时间怪罪SGUClient）。你可以试试换一个Atheros处理器的路由器（例如ar9341或ar9344处理器的路由器），并且给它刷上原版OpenWrt系统（从downloads.openwrt.org下载的才是原版）。
+**推荐使用Atheros或Qualcomm处理器的路由器**（常见于TP-LINK品牌需要硬改，某宝搜索“openwrt路由器”就可以找到），因为它们往往更加稳定。使用MTK处理器的路由器（例如斐讯K2或newifi mini或极路由）也可以，但请注意**OpenWrt在MTK处理器上可能有诸多的不稳定情况**。遇到不稳定的情况，请先思考一下是不是你的路由器（或者它的固件）有问题/不稳定（而不是第一时间怪罪SGUClient）。你可以试试换一个Atheros处理器的路由器（例如ar9341或ar9344处理器的路由器），并且给它刷上原版OpenWrt系统（从downloads.openwrt.org下载的才是原版）。
 <br>以上是笔者折腾了2年OpenWrt路由器的心得体会。爱信不信。
 
 ## 一. 给路由器刷入OpenWrt系统
 推荐使用**原版**OpenWrt系统，从这里可以下载：[downloads.openwrt.org](downloads.openwrt.org) <br>
 不推荐使用各种国内修改版的OpenWrt，因为SGUClient使用OpenWrt原版SDK进行编译，在修改版的OpenWrt上不一定可以得到很好很稳定的表现。
-另外，对于宿舍内上网，原版OpenWrt系统已经绰绰有余。并且原版OpenWrt的稳定性极好，适合长期稳定使用。<br>
+另外，对于宿舍内上网，原版OpenWrt系统已经绰绰有余。原版OpenWrt的稳定性极好，适合长期稳定使用。<br>
 <br>
 <br>
 另外如果路由器曾经安装过其他拨号器：请彻底删除其他拨号器，或者重刷固件后再安装SGUClient。改安装其他拨号器前亦应该如此。这是为了避免多个拨号器同时运行造成冲突。
@@ -22,6 +22,7 @@ IPK在repository里已经提供（位于sguclient/ipks目录）。建议使用Gi
 git clone https://github.com/dafeiyoung/sguclient.git
 ```
 然后切换到sguclient/ipk目录，即可看到各个CPU架构对应的SGUClient IPK安装包（目前只提供2个架构的包，一般来说，市面上也就只有这两个架构的处理器比较流行，够用了）。
+<br><br>*_*当然如果你实在搞不定，就在[SGUClient Repo主页](https://github.com/dafeiyoung/sguclient)下载zip包吧。解压开就有源代码和IPK了。_
 
 ## 三. 先在电脑官方拨号器上确认可以正常拨号
 SGUClient不是什么`网络破解器`更不能解决`欠费`、`密码错误`等问题。再加上太多太多人实在不知道自己的网络账号密码是什么。所以，请你**在架设路由器之前，先在你的电脑上，使用官方拨号器拨号测试一下，确认真的可以拨号，真的可以上网。**<br>
@@ -82,7 +83,7 @@ SGUClient不是什么`网络破解器`更不能解决`欠费`、`密码错误`�
 <br>_**你也可以直接申请网管解绑（仅限电信用户），那么电信用户也可以跳过此步（但不推荐这种做法）_
 ![OpenWrt设置内网网卡4](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces4.png)
 下图确保修改已经生效。<br>
-_P.S. 部分路由器需要手动重启（不可直接断电）后方可生效。另外，斐讯K2等mt7620处理器的路由器，如果使用闭源无线驱动版本的固件，可能会导致无法克隆MAC的问题（此时你可以在Breed里修改，但Breed里修改后必须在Breed里恢复默认设置并重启后才会生效）。_
+_P.S. 部分路由器需要手动重启（不可直接断电）后方可生效。另外，斐讯K2等mt7620处理器的路由器，如果使用闭源无线驱动版本的固件，可能会导致无法克隆MAC的问题（此时你可以在Breed里修改，但Breed里修改也不一定会生效；所以此时你可以参考QQ群文件里的办法，通过修改编辑器固件的办法克隆MAC，这是100%有效的）。_
 ![OpenWrt设置内网网卡5](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces5.png)
 
 ## 八. 配置外网网卡
@@ -168,6 +169,7 @@ opkg install 文件名
 ![SGUClient开机启动](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupSGUClientAutoStart.png)<br>
 配置好就是这样的：<br>
 ![SGUClient开机启动2](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupSGUClientAutoStart2.png)<br>
+<br>_注意我们这是在允许SGUClient随路由器开机启动。如果你的路由器系统默认已经允许了SGUClient开机启动（按钮已经是绿色“启用”字样，如上图），那你就不要再自作聪明把它关闭了。_
 
 ## 十四. 重新启动路由器
 务必按照下面的步骤重新启动路由器，否则配置可能不会保存！<br>
@@ -181,7 +183,7 @@ opkg install 文件名
 
 **如果在配置中遇到问题，可以参考 [故障排除](https://github.com/dafeiyoung/sguclient/wiki/%E6%95%85%E9%9A%9C%E6%8E%92%E9%99%A4)**
 
-## **另一种方式配置SGUClient（可选）
+## **另一种方式配置SGUClient（可选，不推荐）
 除了LuCI页面配置SGUClient的办法之外，你还可以采用crontabs自动调用的方式配置SGUClient。这种办法更稳定，但仅建议非新手使用这种办法。
 <br>开始之前，请保证已经在LuCI配置页面禁用SGUClient、已经禁止SGUClient开机自启。这是为了避免冲突。
 <br>
