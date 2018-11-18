@@ -142,18 +142,18 @@ opkg install 文件名
 ![Putty连接路由器5](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty5.png)<br>
 请注意SGUClient需要放在最后安装。<br>
 
-装SGUClient时如果遇到127错误，可以忽略。这个错误不影响使用。
+<br>这个步骤常见的错误：
+<br>1. 装SGUClient时遇到127错误：可以忽略。这个错误不影响使用。
+<br>2. 安装时提示`incompatible with the architectures configured`：可能是选IPK文件时选错了架构；也可能是：如果使用修改过的OpenWrt固件，可能需要[修改etc/opkg.conf(链接仅适用于mt7620)](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/winscp10.png)才可以安装。
+<br>
 <br>
 <br>
 **装好后，敲入`sguclient`命令应该可以看到`Error: NO Username or Password promoted.`，这表示SGUClient已经成功安装。**
 <br>
-<br>
 ![Putty连接路由器8](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty8.png)<br>
-<br>
-如果安装时提示`incompatible with the architectures configured`，则可能是选IPK文件时选错了架构；也可能是：如果使用修改过的OpenWrt固件，可能需要[修改etc/opkg.conf(链接仅适用于mt7620)](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/winscp10.png)才可以安装。
-<br>
-<br>
-确认IPK已经安装好，就可以使用`rm`命令删除IPK安装包了。
+*_如果你100%确定SGUClient已经正确装好但是仍然提示`not found`，并且你使用新版固件（例如LEDE），那么：可能是IPK版本太旧了，请使用新版IPK。如果实在不确定IPK是否是新版的话，你可以自己编译IPK。_
+
+<br>确认IPK已经安装好，就可以使用`rm`命令删除IPK安装包了。
 ![rm删除ipk](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty9.png)<br>
 
 ## 十三. LuCI配置SGUClient
@@ -183,7 +183,7 @@ opkg install 文件名
 
 **如果在配置中遇到问题，可以参考 [故障排除](https://github.com/dafeiyoung/sguclient/wiki/%E6%95%85%E9%9A%9C%E6%8E%92%E9%99%A4)**
 
-## **另一种方式配置SGUClient（可选，不推荐）
+## **另一种方式配置SGUClient（可选，且不推荐）
 除了LuCI页面配置SGUClient的办法之外，你还可以采用crontabs自动调用的方式配置SGUClient。这种办法更稳定，但仅建议非新手使用这种办法。
 <br>开始之前，请保证已经在LuCI配置页面禁用SGUClient、已经禁止SGUClient开机自启。这是为了避免冲突。
 <br>
