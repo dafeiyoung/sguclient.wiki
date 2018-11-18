@@ -10,7 +10,7 @@ git clone https://github.com/dafeiyoung/sguclient.git
 
 ## 二. 获取OpenWrt SDK
 首先准备一台运行Linux x64操作系统的PC。笔者使用的是Deepin x64。
-<br>然后到[OpenWrt官方下载页](downloads.openwrt.org)下载你需要的对应路由器CPU架构的OpenWrt SDK压缩包。
+<br>然后到[OpenWrt官方下载页](downloads.openwrt.org)下载你需要的对应路由器CPU架构的OpenWrt SDK压缩包。笔者使用的SDK版本是15.05。
 <br>下载后，解压，并放在Linux PC任意位置（请注意下图只是个例子）。
 ![openwrt-SDK](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/opSDK.png)<br>
 
@@ -34,6 +34,8 @@ sudo apt-get install ccache
 打开终端，切换到`SDK根目录`，执行`make package/sguclient/compile`即可编译出IPK（位于`SDK/bin/[架构]/packages/base`目录）。
 ![编译IPK](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/compileIPK3.png)<br>
 ![编译IPK2](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/compileIPK4.png)<br>
+<br>_*注意：如果你使用高版本SDK（例如LEDE 17），你需要在SDK目录先运行`./scripts/feeds update`以及`./scripts/feeds install -a`补齐欠缺的支持库，否则会因为缺少支持库而无法编译。_
+
 
 ## 六. 安装IPK
 将得到的IPK传到路由器进行安装即可。
