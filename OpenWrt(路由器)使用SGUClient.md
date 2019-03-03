@@ -144,7 +144,7 @@ opkg install 文件名
 
 <br>这个步骤常见的错误：
 <br>1. 装SGUClient时遇到127错误：可以忽略。这个错误不影响使用。
-<br>2. 安装时提示`incompatible with the architectures configured`：可能是选IPK文件时选错了架构；也可能是：如果使用修改过的OpenWrt固件，可能需要[修改etc/opkg.conf(链接仅适用于mt7620)](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/winscp10.png)才可以安装。
+<br>2. 安装时提示`incompatible with the architectures configured`：可能是选IPK文件时选错了架构；也可能是：如果使用修改过的OpenWrt固件，可能需要[修改etc/opkg.conf](https://github.com/dafeiyoung/sguclient/wiki/%E4%BF%AE%E6%94%B9opkg.conf%E8%A7%A3%E5%86%B3incompatible-with-the-architectures-configured%E9%97%AE%E9%A2%98)才可以安装。
 <br>
 <br>
 <br>
