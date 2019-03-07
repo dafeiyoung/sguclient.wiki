@@ -113,9 +113,10 @@ Architecture: mipsel_24kec_dsp
 Architecture: mipsel_24kec_dsp
 ...
 ```
-可以看到，只有两种架构的软件。一种是`all`，另一种是`mipsel_24kec_dsp`。
+可以看到，当前openwrt系统里只有两种不同的软件架构。一种是`all`，另一种是`mipsel_24kec_dsp`。
 ## 五.修改opkg.conf
-从上面的操作，我们已经了解到：当前版本的openwrt里只有`all`和`mipsel_24kec_dsp`两种架构的软件。我们现在试图安装的ipk架构是`ramips_24kec`。因此，我们使用`WinSCP`等工具编辑`/etc/opkg.conf`,追加以arch开头的架构信息如下：
+从上面的操作，我们已经了解到：当前版本的openwrt里只有`all`和`mipsel_24kec_dsp`两种架构的软件。而我们现在试图安装的ipk架构是`ramips_24kec`。那么，我们希望系统能够正确识别3种架构的软件：原来的`all`和`mipsel_24kec_dsp`，以及将要安装的`ramips_24kec`。
+因此，我们使用`WinSCP`等工具编辑`/etc/opkg.conf`,追加3行架构信息（以arch开头）：
 ```
 arch all 100
 arch mipsel_24kec_dsp 200
@@ -135,6 +136,7 @@ arch mipsel_24kec_dsp 200
 arch ramips_24kec 300
 ```
 保存，然后重新安装ipk，应该就可以正常安装了。
+<br>同理，如果你的路由器存在很多种架构的软件，或者你打算安装很多种不同架构的软件，你应该把这些架构全部都按格式加入opkg.conf（每种架构只需要加入一次）。
 
 <br>提示：后面的数字（例如`100`）表示多种架构的软件同时存在时安装采用的优先级，数字越小优先级越高。如果你的路由器不只有2种架构的软件，请灵活变通，按格式通通加到opkg.conf里来。
 ## 六. 附录
