@@ -9,7 +9,7 @@
 一般来说，从ipk文件的文件名就可以猜测ipk文件对应的硬件架构。例如`libpcap_1.5.3-1_ar71xx.ipk`表明它是`ar71xx`架构的ipk包。
 <br>
 <br>如果无法从文件名判断架构信息，可以将ipk包解压，查看里面的`control`文件，即可看到对应的架构信息。
-<br>具体方法：将`xxx.ipk`改后缀成`xxx.tar`，然后使用WinRAR（Windows）或者tar工具（Linux）即可解压。解压完之后，找到control.tar.gz文件，再解压control.tar.gz，即可找到`control`文件，内容可能如下：
+<br>具体方法：将`xxx.ipk`改后缀成`xxx.tar`，然后使用WinRAR（Windows）或者tar工具（Linux）即可解压。解压完之后，找到control.tar.gz文件，再解压control.tar.gz，即可找到`control`文件，`control`文件的内容可能如下：
 ```
 Package: libpcap
 Version: 1.5.3-1
