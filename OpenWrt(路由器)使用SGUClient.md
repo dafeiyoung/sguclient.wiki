@@ -116,6 +116,8 @@ _<br>**对于大多数情况：电信用户的外网账号一般是0751学号，
 P.S. 开始之前，请确保电脑已经连上路由器。<br>
 ![Putty连接路由器](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty.png)<br>
 ![Putty连接路由器2](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty2.png)
+
+注意：下图输入密码时不会有任何提示符/占位符，请不要以为键盘坏了。你正常输入然后回车即可，不要纠结为什么没有密码占位符。
 ![Putty连接路由器3](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty3.png)
 
 ## 十一. 上传IPK安装包到路由器
