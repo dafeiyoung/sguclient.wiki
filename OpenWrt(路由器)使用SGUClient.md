@@ -1,28 +1,34 @@
-此页面主要介绍OpenWrt路由器如何使用SGUClient进行拨号。<br>
-首先，你需要一台可以刷OpenWrt操作系统的路由器。一般来说，搭载Atheros、MTK或Qualcomm处理器，且RAM大于等于32MB，ROM（Flash）大于等于4MB的路由器都可以运行OpenWrt（详见[OpenWrt支持列表](https://openwrt.org/supported_devices)）。当然了，一般来说你可以直接通过各种渠道购买能够刷OpenWrt的路由器而不需要自己动手制作。现在最便宜的OpenWrt路由器，在某宝上大概也就20多块钱还包邮（需要注意的是，不要买到老化不稳定的）。<br>
-**推荐使用Atheros或Qualcomm处理器的路由器**（常见于TP-LINK品牌需要硬改，某宝搜索“openwrt路由器”就可以找到），因为它们往往更加稳定。使用MTK处理器的路由器（例如斐讯K2或newifi mini或极路由）也可以，但请注意**OpenWrt在MTK处理器上可能有诸多的不稳定情况**。遇到不稳定的情况，请先思考一下是不是你的路由器（或者它的固件）有问题/不稳定（而不是第一时间怪罪SGUClient）。你可以试试换一个Atheros处理器的路由器（例如ar9341或ar9344处理器的路由器），并且给它刷上原版OpenWrt系统（从downloads.openwrt.org下载的才是原版）。
-<br>以上是笔者折腾了2年OpenWrt路由器的心得体会。爱信不信。
+此页面主要介绍OpenWrt路由器如何使用SGUClient进行拨号。
+
+首先，你需要一台可以刷OpenWrt操作系统的路由器。
+
+一般来说，你在市面上购买的路由器都**不支持**运行OpenWrt。你家里好几年之前买的路由器大概率也不支持OpenWrt。
+
+能够运行OpenWRT的路由器往往具有以下特征：搭载Atheros、MTK或Qualcomm处理器，且RAM大于等于32MB，ROM（Flash）大于等于4MB。或者直接看[OpenWrt支持列表](https://openwrt.org/supported_devices)吧。
+
+如果你是新手上路，为了省事，我建议你直接到某宝购买支持OpenWrt的成品路由器，花费在20元-100元不等。常见的支持OpenWrt的路由器有`斐讯k2`、`极路由1s`、`newifi mini`、`新路由3`等等，或者某宝搜索`openwrt路由器`寻找那些玩家硬改的路由器。
+
+_一点Tips： **推荐使用Atheros或Qualcomm处理器的路由器**（常见于TP-LINK品牌需要硬改，某宝搜索“openwrt路由器”就可以找到），因为它们往往更加稳定。OpenWrt在MTK处理器上可能有诸多的不稳定情况。遇到不稳定的情况，请先思考一下是不是你的路由器（或者它的固件）有问题/不稳定（而不是第一时间怪罪SGUClient）。你可以试试换一个Atheros处理器的路由器（例如ar9341或ar9344处理器的路由器），并且给它刷上原版OpenWrt系统再进行测试。_
+
+以上是笔者折腾了2年OpenWrt路由器的心得体会。仅供参考，希望能帮到你。
 
 ## 一. 给路由器刷入OpenWrt系统
 推荐使用**原版**OpenWrt系统，从这里可以下载：[downloads.openwrt.org](downloads.openwrt.org) <br>
 不推荐使用各种国内修改版的OpenWrt，因为SGUClient使用OpenWrt原版SDK进行编译，在修改版的OpenWrt上不一定可以得到很好很稳定的表现。
-另外，对于宿舍内上网，原版OpenWrt系统已经绰绰有余。原版OpenWrt的稳定性极好，适合长期稳定使用。<br>
-<br>
-<br>
-另外如果路由器曾经安装过其他拨号器：请彻底删除其他拨号器，或者重刷固件后再安装SGUClient。改安装其他拨号器前亦应该如此。这是为了避免多个拨号器同时运行造成冲突。
-<br>
-<br>
+另外，对于宿舍内上网，原版OpenWrt系统已经绰绰有余。原版OpenWrt的稳定性极好，适合长期稳定使用。
+
+**重要提醒：由于OpenWrt官方在15.05版本以后的OpenWrt系统中，将默认C库从uClibc改成了musl-libc，但是SGUClient二进制（IPK）是使用旧版（15.05版本）OpenWrt SDK进行编译的，因此SGUClient无法在新版（高于15.05版本）OpenWrt上运行，会提示not found。而且使用新版SDK编译的SGUClient似乎会因gdb有关的问题而闪退，目前我已毕业，师弟师妹也不去修Bug，因此目前没有其他办法，只能建议你使用旧版OpenWrt固件（即15.05版本（含）以下版本，[这里下载](https://downloads.openwrt.org/)）。**
+
+如果路由器曾经安装过其他拨号器：请彻底删除其他拨号器，或者重刷固件后再安装SGUClient。改安装其他拨号器前亦应该如此。这是为了避免多个拨号器同时运行造成冲突。
+
 刷入OpenWrt的步骤，请自行上网百度对应型号的教程（推荐使用[Breed](http://www.right.com.cn/forum/thread-161906-1-1.html)刷入），这里不再赘述。
-<br>_*请注意刷机之后，可能有端口乱序的问题！_
+
+_*请注意刷机之后，可能有端口乱序的问题！_
 
 ## 二. 获取SGUClient最新IPK安装包
-**推荐使用现成的IPK安装包进行安装SGUClient**；有能力的用户也可以自行编译。
-IPK在repository里已经提供（位于sguclient/ipks目录）。建议使用Git获取全部源代码和IPK：<br>
-```Bash
-git clone https://github.com/dafeiyoung/sguclient.git
-```
-然后切换到sguclient/ipk目录，即可看到各个CPU架构对应的SGUClient IPK安装包（目前只提供2个架构的包，一般来说，市面上也就只有这两个架构的处理器比较流行，够用了）。
-<br><br>*_*当然如果你实在搞不定，就在[SGUClient Repo主页](https://github.com/dafeiyoung/sguclient)下载zip包吧。解压开就有源代码和IPK了。_
+你可以在[SGUClient发布页面](https://github.com/dafeiyoung/sguclient/releases)取得最新的SGUClient IPK安装文件（推荐）。目前仅提供`ar71xx`和`ramips`两个架构的IPK，下载时请务必正确选择`对应你路由器硬件架构`的压缩包进行下载。举个例子，假如你是mt7620的处理器，就不要选择`ar71xx`架构的IPK压缩包，不然IPK是肯定装不上的。下载完之后对.zip压缩包解压，即可得到下面教程所需要的IPK文件。
+
+_当然如果你是老司机那你也可以自行编译（可选），请看[交叉编译SGUClient For OpenWrt](https://github.com/dafeiyoung/sguclient/wiki/%E4%BA%A4%E5%8F%89%E7%BC%96%E8%AF%91SGUClient-For-OpenWrt)。_
 
 ## 三. 先在电脑官方拨号器上确认可以正常拨号
 SGUClient不是什么`网络破解器`更不能解决`欠费`、`密码错误`等问题。再加上太多太多人实在不知道自己的网络账号密码是什么。所以，请你**在架设路由器之前，先在你的电脑上，使用官方拨号器拨号测试一下，确认真的可以拨号，真的可以上网。**<br>
