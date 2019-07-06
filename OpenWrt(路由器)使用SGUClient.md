@@ -63,7 +63,7 @@ SGUClient不是什么`网络破解器`更不能解决`欠费`、`密码错误`�
 <br>
 ![路由器接线](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/connectRouter.png)
 <br>
-<br>**另外请注意：路由器刷机后，可能会有端口乱序问题，即实际上WAN口可能不再是原来的WAN口，实际上LAN口可能不再是原来的LAN口。**
+<br>**另外请注意：路由器刷机后（尤其是刷不对应型号的固件后），可能会有端口乱序问题。表现为实际上的WAN口可能不再是原来的WAN口，实际上的LAN口可能不再是原来的LAN口。发现`拨号超时`时请自行确认端口，切勿盲目自信。**
 
 ## 五. 修改管理员密码（可选）
 部分固件（例如原版OpenWrt）需要手动修改管理员密码之后，才自动启用SSH。另外为了路由器的安全，也请你第一时间修改管理员密码（不建议和WiFi密码一样）。请打开192.168.1.1（路由器Web管理页面），然后按下图修改管理员密码。
@@ -80,17 +80,26 @@ SGUClient不是什么`网络破解器`更不能解决`欠费`、`密码错误`�
 上面是配置2.4G信号。请通过同样的方法，配置5G信号（如果有的话）。
 
 ## 七. 配置内网网卡
-请按照下图配置内网网卡。请记住你的内网网卡名字（和下图中不一定一样，请不要照抄结果）。
+请按照下图配置内网网卡。请记住你的内网网卡名字（和下图中的名称不一定一样，请不要照抄结果）。
 ![OpenWrt设置内网网卡](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces.png)
 ![OpenWrt设置内网网卡2](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces2.png)
 下图中正确填入你的内网IP地址（就是你拨号电脑的IP地址）。尤其请不要照抄图中数据。
 ![OpenWrt设置内网网卡3](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces3.png)
 下图是克隆MAC地址（**移动用户可跳过此步**，但电信用户由于有绑定所以必须要克隆MAC）。请正确填入你拨号电脑的有线网卡的MAC地址。请注意是你拨号电脑的有线网卡的MAC地址。第一请确保数据是从你的拨号电脑上采集而来，而不是从其他电脑上采集来的。第二请确保是用来拨号的那个有线网卡，不要看错网卡。最后尤其请不要照抄图中数据。
-<br>_**你也可以直接申请网管解绑（仅限电信用户），那么电信用户也可以跳过此步（但不推荐这种做法）_
 ![OpenWrt设置内网网卡4](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces4.png)
 下图确保修改已经生效。<br>
-_P.S. 部分路由器需要手动重启（不可直接断电）后方可生效。另外，斐讯K2等mt7620处理器的路由器，如果使用闭源无线驱动版本的固件，可能会导致无法克隆MAC的问题（此时你可以在Breed里修改，但Breed里修改也不一定会生效；所以此时你可以参考QQ群文件里的办法，通过修改编辑器固件的办法克隆MAC，这是100%有效的）。_
 ![OpenWrt设置内网网卡5](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces5.png)
+提示：关于克隆MAC地址（即修改MAC地址）的极其重要说明
+
+1.部分固件可能需要重启手动路由器之后，克隆MAC地址才会生效。
+
+2.新版本（2017年）的Pandorabox固件可能无法克隆MAC地址：你可以试试直接修改config文件并且重启路由器，但大概率也不会生效。
+
+3.新版本（2017年）的Pandorabox固件可能无法克隆MAC地址：你可以试试修改编程器固件的办法，已确认100%可以改MAC（具体操作请看QQ群文件）。注意这个办法会带来MAC冲突的弊端，表现为你PC的有线网卡可能无法打开路由器。解决方式是请给你PC有线网卡克隆一个新的、与原来不一样的MAC地址，或者放弃有线网卡从而改用WiFi连接。
+
+4.新版本（2017年）的Pandorabox固件可能无法克隆MAC地址：如果你使用`ifconfig`改了MAC地址，这是可以生效的，但这会带来`不能访问内网`的Bug（原因不明，我鬼知道Pandorabox背地里干了什么）。表现为没有drcom心跳（从而导致电信网用户23分钟必定掉线一次的故障）、不能访问内网资源。
+
+5.总的来说，针对`新版本（2017年）的Pandorabox固件无法克隆MAC地址`的问题，我的建议是采用`说明3`的方法，但要看清注意事项。如果嫌麻烦，我建议你直接申请网管解绑。
 
 ## 八. 配置外网网卡
 按下图，配置外网网卡。
@@ -141,8 +150,12 @@ P.S. 开始之前，请确保电脑已经连上路由器。<br>
 ```Bash
 ls
 ```
-应该可以看到下图所示的文件（文件名可能稍有不同）。<br>
-![Putty连接路由器4](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty4.png)<br>
+应该可以看到下图所示的文件（文件名可能稍有不同）：<br>
+![Putty连接路由器4](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty4.png)
+
+提示：输入`ls`显示`not found`？那是因为你打错了！正确应是英文小写字母`ls`（list的缩写），而不是阿拉伯数字`1`。
+
+
 使用opkg命令进行安装：<br>
 ```Bash
 opkg install 文件名
@@ -150,16 +163,16 @@ opkg install 文件名
 ![Putty连接路由器5](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty5.png)<br>
 请注意SGUClient需要放在最后安装。<br>
 
-<br>这个步骤常见的错误：
-<br>1. 装SGUClient时遇到127错误：可以忽略。这个错误不影响使用。
-<br>2. 安装时提示`incompatible with the architectures configured`：可能是选IPK文件时选错了架构；也可能是：如果使用修改过的OpenWrt固件，可能需要[修改etc/opkg.conf](https://github.com/dafeiyoung/sguclient/wiki/%E4%BF%AE%E6%94%B9opkg.conf%E8%A7%A3%E5%86%B3incompatible-with-the-architectures-configured%E9%97%AE%E9%A2%98)才可以安装。
-<br>
-<br>
-<br>
-**装好后，敲入`sguclient`命令应该可以看到`Error: NO Username or Password promoted.`，这表示SGUClient已经成功安装。**
-<br>
-![Putty连接路由器8](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty8.png)<br>
-*_如果你100%确定SGUClient已经正确装好但是仍然提示`not found`，并且你使用新版固件（例如LEDE），那么：可能是IPK版本太旧了，请使用新版IPK。如果实在不确定IPK是否是新版的话，你可以自己编译IPK。_
+这个步骤常见的错误：
+
+1. 装SGUClient时遇到127错误：可以忽略。这个错误不影响使用。
+
+2. 安装时提示`incompatible with the architectures configured`：可能是选IPK文件时选错了架构；也可能是：如果使用修改过的OpenWrt固件，可能需要[修改etc/opkg.conf](https://github.com/dafeiyoung/sguclient/wiki/%E4%BF%AE%E6%94%B9opkg.conf%E8%A7%A3%E5%86%B3incompatible-with-the-architectures-configured%E9%97%AE%E9%A2%98)才可以安装。
+
+
+
+装好后，敲入`sguclient`命令应该可以看到**`Error: NO Username or Password promoted.`**，这表示SGUClient已经成功安装。
+![Putty连接路由器8](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty8.png)
 
 <br>确认IPK已经安装好，就可以使用`rm`命令删除IPK安装包了。
 ![rm删除ipk](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty9.png)<br>
@@ -182,8 +195,10 @@ opkg install 文件名
 ## 十四. 重新启动路由器
 务必按照下面的步骤重新启动路由器，否则配置可能不会保存！<br>
 ![重启路由器](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_reboot.png)<br>
-<br>
-<br>
+
+_提示：部分固件的重启按钮可能是失灵的。因此如果你点击完重启按钮，发现路由器指示灯不会有任何状态变化，这代表你的路由器实际上并没有重启。此时，科学的重启办法是：Putty连接路由器终端，输入`sync`回车，输入`reboot -f`回车。如果此时仍然没有重启，你可以手动拔掉路由器电源，过几秒钟再插回来，从而进行手动掉电重启。_
+
+
 重新启动路由器之后，**`等待2-5分钟`**，应该就可以上网了。也可以看到路由器内外网都获取到IP了。
 ![成功上网](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_ConnectionOK.png)<br>
 <br>
