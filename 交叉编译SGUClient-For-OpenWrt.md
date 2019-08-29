@@ -10,7 +10,7 @@ git clone https://github.com/dafeiyoung/sguclient.git
 
 ## 二. 获取OpenWrt SDK
 首先准备一台运行Linux x64操作系统的PC。笔者使用的是Deepin x64。
-<br>然后到[OpenWrt官方下载页](downloads.openwrt.org)下载你需要的对应路由器CPU架构的OpenWrt SDK压缩包。笔者使用的SDK版本是15.05。
+<br>然后到[OpenWrt官方下载页](http://downloads.openwrt.org/)下载你需要的对应路由器CPU架构的OpenWrt SDK压缩包。笔者使用的SDK版本是15.05。
 <br>下载后，解压，并放在Linux PC任意位置（请注意下图只是个例子）。
 ![openwrt-SDK](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/opSDK.png)<br>
 
