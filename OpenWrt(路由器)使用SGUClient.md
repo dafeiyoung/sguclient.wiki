@@ -17,8 +17,6 @@ _一点Tips： **推荐使用Atheros或Qualcomm处理器的路由器**（常见�
 不推荐使用各种国内修改版的OpenWrt，因为SGUClient使用OpenWrt原版SDK进行编译，在修改版的OpenWrt上不一定可以得到很好很稳定的表现。
 另外，对于宿舍内上网，原版OpenWrt系统已经绰绰有余。原版OpenWrt的稳定性极好，适合长期稳定使用。
 
-**重要提醒：由于OpenWrt官方在15.05版本以后的OpenWrt系统中，将默认C库从uClibc改成了musl-libc，但是SGUClient二进制（IPK）是使用旧版（15.05版本）OpenWrt SDK进行编译的，因此SGUClient无法在新版（高于15.05版本）OpenWrt上运行，会提示not found。而且使用新版SDK编译的SGUClient似乎会因gdb有关的问题而闪退，目前我已毕业，师弟师妹也不去修Bug，因此目前没有其他办法，只能建议你使用旧版OpenWrt固件（即15.05版本（含）以下版本，[这里下载](https://downloads.openwrt.org/)）。**
-
 如果路由器曾经安装过其他拨号器：请彻底删除其他拨号器，或者重刷固件后再安装SGUClient。改安装其他拨号器前亦应该如此。这是为了避免多个拨号器同时运行造成冲突。
 
 刷入OpenWrt的步骤，请自行上网百度对应型号的教程（推荐使用[Breed](http://www.right.com.cn/forum/thread-161906-1-1.html)刷入），这里不再赘述。
