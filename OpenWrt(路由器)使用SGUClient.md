@@ -56,6 +56,7 @@ SGUClient不是什么`网络破解器`更不能解决`欠费`、`密码错误`�
 <br>
 <br>至于路由器的WAN口，则应该用另一根网线接到宿舍墙上的网络插孔（在此之前请确认插孔是好的）。
 <br>全部接好之后，路由器应该只有2根网线和1根电源线连接。
+<br>
 <br>全部接好后，应该是下图这样子的。请留意图中红线（表示普通RJ45网线）及其说明文字。
 <br>
 <br>
@@ -89,7 +90,7 @@ SGUClient不是什么`网络破解器`更不能解决`欠费`、`密码错误`�
 ![OpenWrt设置内网网卡5](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces5.png)
 提示：关于克隆MAC地址（即修改MAC地址）的极其重要说明
 
-1.部分固件可能需要重启手动路由器之后，克隆MAC地址才会生效。
+1.部分固件可能需要手动重启路由器之后，克隆MAC地址才会生效。
 
 2.新版本（2017年）的Pandorabox固件可能无法克隆MAC地址：你可以试试直接修改config文件并且重启路由器，但大概率也不会生效。
 
@@ -169,7 +170,7 @@ opkg install 文件名
 
 
 
-装好后，敲入`sguclient`命令应该可以看到**`Error: NO Username or Password promoted.`**，这表示SGUClient已经成功安装。
+装好后，敲入`sguclient`命令应该可以看到`Error: NO Username or Password promoted.`字符串，这表示SGUClient已经成功安装。
 ![Putty连接路由器8](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty8.png)
 
 <br>确认IPK已经安装好，就可以使用`rm`命令删除IPK安装包了。
@@ -194,10 +195,10 @@ opkg install 文件名
 务必按照下面的步骤重新启动路由器，否则配置可能不会保存！<br>
 ![重启路由器](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_reboot.png)<br>
 
-_提示：部分固件的重启按钮可能是失灵的。因此如果你点击完重启按钮，发现路由器指示灯不会有任何状态变化，这代表你的路由器实际上并没有重启。此时，科学的重启办法是：Putty连接路由器终端，输入`sync`回车，输入`reboot -f`回车。如果此时仍然没有重启，你可以手动拔掉路由器电源，过几秒钟再插回来，从而进行手动掉电重启。_
+_提示：部分固件的重启按钮可能是失灵的。因此，如果你点击重启按钮后，发现路由器指示灯不会有任何状态变化，这代表你的路由器实际上并没有重启。此时，科学的重启办法是：Putty连接路由器终端，输入`sync`回车，输入`reboot -f`回车，此时路由器理应会自动重启。如果此时仍然没有自动重启，你可以手动拔掉路由器电源插头，隔几秒钟再插回来，从而进行手动掉电重启。_
 
 
-重新启动路由器之后，**`等待2-5分钟`**，应该就可以上网了。也可以看到路由器内外网都获取到IP了。
+重新启动路由器之后，**`耐心等待2-5分钟`**，应该就可以上网了。也可以看到路由器内外网都获取到IP了。
 ![成功上网](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_ConnectionOK.png)<br>
 <br>
 <br>
@@ -205,7 +206,7 @@ _提示：部分固件的重启按钮可能是失灵的。因此如果你点击�
 **如果在配置中遇到问题，可以参考 [故障排除](https://github.com/dafeiyoung/sguclient/wiki/%E6%95%85%E9%9A%9C%E6%8E%92%E9%99%A4)**
 
 ## **另一种方式配置SGUClient（可选，且不推荐）
-除了LuCI页面配置SGUClient的办法之外，你还可以采用crontabs自动调用的方式配置SGUClient。这种办法更稳定，但仅建议非新手使用这种办法。
+除了LuCI页面配置SGUClient的办法之外，你还可以采用crontabs自动调用的方式配置SGUClient（不推荐）。这种办法更稳定，但仅建议老司机才使用这种办法，新手勿用。
 <br>开始之前，请保证已经在LuCI配置页面禁用SGUClient、已经禁止SGUClient开机自启。这是为了避免冲突。
 <br>
 <br>
