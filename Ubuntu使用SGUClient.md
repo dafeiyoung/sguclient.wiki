@@ -1,4 +1,8 @@
-此页面主要叙述如何在Ubuntu x86/x64系统中使用SGUClient进行韶关学院校园网拨号认证。本文以Deepin系统(x64)作为举例。理论上其他发行版的Linux只要稍改变步骤，亦可使用。请注意Linux版本的SGUClient拨号器目前是没有GUI的。
+此页面主要叙述如何在Ubuntu x86/x64系统中使用SGUClient进行韶关学院校园网拨号认证。
+
+本文以Deepin系统(x64)作为举例。理论上其他发行版的Linux只要稍改变步骤，亦可使用。
+
+请注意Linux版本的SGUClient拨号器目前是没有GUI的。
 
 ##  一. 获取SGUClient最新源代码或二进制文件
 你可以通过源代码自行编译得到SGUClient的可执行文件（推荐），也可以**直接**在SGUClient的Linux版本源代码目录下（sguclient/sguclient-linux）找到已经编译好的SGUClient二进制文件（该二进制文件使用Deepin x64系统编译）。注意直接得到的编译好的二进制文件，只能在Ubuntu i686平台上运行。如果你使用其他平台，请通过源代码编译的方式得到SGUClient的二进制文件。<br>
@@ -66,16 +70,18 @@ sudo sguclient -u test -p 8888 -i Y --device enp8s0 --ip 192.168.56.78
 在上图中，请确认你的MAC地址、IP地址和MASK地址这三项有无错误。如果有识别错误（数据不正确或空白），则无法完成拨号。<br>
 <br>
 当看到`>>Protocol: EAP_SUCCESS`和`@@drcom keep successfully!`(drcom是电信用户才有，移动用户无drcom提示)时，且不断地规律性出现`>>Protocol: REQUEST EAP-Identity`802.1x心跳包提示时，则表示SGUClient已经拨号成功，内网已经拨号成功。<br>
-此时，可以尝试ping网关，或者可以打开韶关学院教务管理系统（210.38.202.75或210.38.202.15）。如果能ping通网关，并且可以访问韶关学院教务管理系统（仅适用于韶关学院学生），则表示内网已经成功连接。<br>
+此时，可以尝试ping网关，或者可以打开韶关学院教务管理系统（210.38.202.75或210.38.202.15）。如果能ping通网关，或者可以访问韶关学院教务管理系统（仅适用于韶关学院学生），则表示内网已经成功连接。<br>
 ![韶关学院教务管理系统](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/jwxt.png)
-<br>仅仅拨通内网，你是不可以上外网的（外网指的是互联网，例如百度、QQ和淘宝等，不是GFW外的意思）。
-<br>接下来，你可以使用PPPoE进行外网拨号连接。具体请自行百度。
+
+然而需要注意的是，仅仅拨通内网，你是不可以上外网的（外网指的是互联网，例如百度、QQ和淘宝等，不是GFW外的意思）。
+
+接下来，你可以使用PPPoE进行外网拨号连接。具体请自行百度。
 
 ## 六. 设置PPPoE拨号连接
 仅仅拨通内网，你是不可以上外网的！<br>
 仅仅拨通内网，你是不可以上外网的！<br>
 仅仅拨通内网，你是不可以上外网的！<br>
 SGUClient只会替你拨通内网，而不会替你拨外网！所以你需要自己使用标准PPPoE进行外网拨号连接。具体操作请自行百度。<br>
-请注意，只有当内网成功拨通之后，才可以拨外网！
+请注意，只有当内网成功拨通之后，才可以拨外网！不然外网是拨不通的。
 
 **如果在配置中遇到问题，可以参考 [故障排除](https://github.com/dafeiyoung/sguclient/wiki/%E6%95%85%E9%9A%9C%E6%8E%92%E9%99%A4)**
