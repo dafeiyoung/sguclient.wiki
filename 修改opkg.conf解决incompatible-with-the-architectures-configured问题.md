@@ -1,15 +1,22 @@
 在安装ipk文件的时候，有时OpenWrt会提示`* pkg_hash_fetch_best_installation_candidate: Packages for xxx found, but incompatible with the architectures configured`。这是由于架构不匹配。
 
+本文教你怎么编辑OpenWrt上的`/etc/opkg.conf`文件，从而正确地解决这个问题。
+
+请耐心阅读，请认真理解这个极其简单的逻辑，尤其请不要照抄我的输出结果。
+
 ## 一.适用范围
 1.本文仅仅适用于由于opkg没有配置好对应的架构信息（配置文件路径/etc/opkg.conf），导致ipk无法安装的情况。
-<br>如果机器硬件架构和ipk文件架构本来就不是一样的，那肯定就是安装不上的，即使强行安装上了也是运行不了的。例如，你在ar71xx硬件架构的机器上，试图安装ramips_24kec架构的ipk，那肯定是装不上的，也用不了的。
-<br>
+
+如果机器硬件架构和ipk文件架构本来就不是一样的，那肯定就是安装不上的，即使强行安装上了也是运行不了的。例如，你在ar71xx硬件架构的机器上，试图安装ramips_24kec架构的ipk，那肯定是装不上的，也用不了的。
+
+
 2.理论上，本文适用于所有版本的openwrt固件。
 ## 二. 查清ipk文件对应的架构
 一般来说，从ipk文件的文件名就可以猜测ipk文件对应的硬件架构。例如`libpcap_1.5.3-1_ar71xx.ipk`表明它是`ar71xx`架构的ipk包。
-<br>
-<br>如果无法从文件名判断架构信息，可以将ipk包解压，查看里面的`control`文件，即可看到对应的架构信息。
-<br>具体方法：将`xxx.ipk`改后缀成`xxx.tar`，然后使用WinRAR（Windows）或者tar工具（Linux）即可解压。解压完之后，找到control.tar.gz文件，再解压control.tar.gz，即可找到`control`文件，`control`文件的内容可能如下：
+
+如果无法从文件名判断架构信息，可以将ipk包解压，查看里面的`control`文件，即可看到对应的架构信息。
+
+具体方法：将`xxx.ipk`改后缀成`xxx.tar`，然后使用WinRAR（Windows）或者tar工具（Linux）即可解压。解压完之后，找到control.tar.gz文件，再解压control.tar.gz，即可找到`control`文件，`control`文件的内容可能如下：
 ```
 Package: libpcap
 Version: 1.5.3-1
@@ -22,11 +29,12 @@ Installed-Size: 82361
 Description:  This package contains...
 ```
 其中，`Architecture`后的字符串即是该ipk对应的架构，例如`ramips_24kec`。
-<br>
-<br>
+
+
+
 _*注意，如果使用WinRAR，那么第一次解压之后可能需要将得到的文件手动添加上.tar后缀才能继续解压_
 ## 三. 查清路由器上所有已装软件的架构
-如果只是简单地将上述待安装的ipk的架构（例如`ramips_24kec`）添加进opkg.conf（如下所示），那么可能在试图安装该ipk时输出大量的已安装软件的架构不匹配信息。
+错误的做法：很多人只是简单地将上述待安装的ipk的架构（例如`ramips_24kec`）添加进opkg.conf（如下所示），那么可能在试图安装该ipk时输出大量的已安装软件的架构不匹配信息。
 ```
 # file:/etc/opkg.conf
 
@@ -78,17 +86,20 @@ Collected errors:
  * opkg_install_cmd: Cannot install package libpcap.
 ```
 此时你`不应该试图补充安装`libc，也不应该试图补充其他报架构不匹配的任何软件。
+
 因为你的openwrt并不是真的缺失支持库，而是你修改架构（opkg.conf）之后并没有把以前已安装的软件架构信息补上，导致openwrt不认识已安装的软件或支持库了。
-<br>
-<br>
+
+
+
 为了正确地解决此问题，请继续往下操作。
 ## 四.查看openwrt已安装的软件架构
 先编辑/etc/opkg.conf，删除刚刚添加的所有架构信息，即删除所有以`arch`开头的行。并且保存文件。
-<br>然后使用`putty`等虚拟终端软件连接openwrt终端，然后输入:
+
+然后使用`putty`等虚拟终端软件连接openwrt终端，然后输入:
 ```
 opkg info | grep Architecture
 ```
-你会看到类似下面的输出：
+你会看到类似下面的输出（这只是一个例子，能理解吗）：
 ```
 Architecture: mipsel_24kec_dsp
 Architecture: mipsel_24kec_dsp
@@ -114,9 +125,12 @@ Architecture: mipsel_24kec_dsp
 ...
 ```
 可以看到，当前openwrt系统里只有两种不同的软件架构。一种是`all`，另一种是`mipsel_24kec_dsp`。
-<br><br>**答应我，请你自己在你自己的路由器上输入一遍命令，然后睁大眼睛看好你自己的输出好么？为什么总要照抄我的输出呢？你的输出不一定和我的一样，你照抄不一定可以解决，能理解吗？**
+
+提示：请在你自己的OpenWrt终端里亲手输入(or复制粘贴，whatever)以上命令，然后看清楚你自己的输出，根据实际的输出情况自行替换。请不要直接照抄我的结果。你我的结果很可能不一样，你照抄我的结果是很可能走不通的。
+
 ## 五.修改opkg.conf
-从上面的操作，我们已经了解到：当前版本的openwrt里只有`all`和`mipsel_24kec_dsp`两种架构的软件。而我们现在试图安装的ipk架构是`ramips_24kec`。那么，我们希望系统能够正确识别3种架构的软件：原来的`all`和`mipsel_24kec_dsp`，以及将要安装的`ramips_24kec`。
+从上面的操作中，我们已经了解到以下事实：当前版本（示例版本）的openwrt里只有`all`和`mipsel_24kec_dsp`两种架构的软件。而我们现在试图安装的ipk架构是`ramips_24kec`。那么，我们希望系统能够正确识别3种架构的软件：原来的`all`和`mipsel_24kec_dsp`，以及将要安装的`ramips_24kec`。
+
 因此，我们使用`WinSCP`等工具编辑`/etc/opkg.conf`,追加3行架构信息（以arch开头）：
 ```
 arch all 100
@@ -136,16 +150,19 @@ arch all 100
 arch mipsel_24kec_dsp 200
 arch ramips_24kec 300
 ```
-保存，然后重新安装ipk，应该就可以正常安装了。
-<br>同理，如果你的路由器存在很多种架构的软件，或者你打算安装很多种不同架构的软件，你应该把这些架构全部都按格式加入opkg.conf（每种架构只需要加入一次）。
+保存文件，然后重新安装ipk，应该就可以正常安装IPK了。
 
-<br>提示：后面的数字（例如`100`）表示多种架构的软件同时存在时安装采用的优先级，数字越小优先级越高。如果你的路由器不只有2种架构的软件，请灵活变通，按格式通通加到opkg.conf里来。
-<br><br>**答应我，请你自己在你自己的路由器上输入一遍命令，然后睁大眼睛看好你自己的输出好么？为什么总要照抄我的输出呢？你的输出不一定和我的一样，你照抄不一定可以解决，能理解吗？**
+同理，如果你的路由器存在很多种架构的软件，或者你打算安装很多种不同架构的软件，你应该把这些架构全部都按格式加入opkg.conf（每种架构只需要加入一次）。
+
+_提示：后面的数字（例如`100`）表示多种架构的软件同时存在时安装采用的优先级，数字越小优先级越高。如果你的路由器不只有2种架构的软件，请灵活变通，按格式通通加到opkg.conf里来。_
+
 
 ## 六. 附录
-附上常用的opkg.conf内容（追加的内容），有需要的小伙伴可以参考。
-<br>
-1. mt762x处理器（例如斐讯K2），Pandorabox固件：
+附上常用的opkg.conf内容（仅追加的内容），有需要的小伙伴可以参考。
+
+提示：以下内容仅供老司机参考。如果你根本就没弄懂以上教程的含义，请再读以上教程文字若干遍，直到你能正确理解上面教程的含义，并且按教程正确操作添加架构信息，而不是偷懒直接照抄下面的结果。在什么都不明白的情况下，请不要直接照抄下面的附录。这些东西不一定对你有价值。
+
+1. mt762x处理器（例如斐讯K2），Pandorabox固件（2017版）：
 ```
 arch all 100
 arch noarch 200
