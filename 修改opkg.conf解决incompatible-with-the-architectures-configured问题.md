@@ -12,7 +12,7 @@
 
 2.理论上，本文适用于所有版本的openwrt固件。
 ## 二. 查清ipk文件对应的架构
-一般来说，从ipk文件的文件名就可以猜测ipk文件对应的硬件架构。例如`libpcap_1.5.3-1_ar71xx.ipk`表明它是`ar71xx`架构的ipk包。
+一般来说，从ipk文件的文件名就可以猜测ipk文件对应的硬件架构。例如`libpcap_1.5.3-1_ar71xx.ipk`表明它是`ar71xx`架构的ipk包；再例如，`libpcap_1.5.3-1_ramips_24kec.ipk`表明它是`ramips_24kec`架构的ipk包。
 
 如果无法从文件名判断架构信息，可以将ipk包解压，查看里面的`control`文件，即可看到对应的架构信息。
 
