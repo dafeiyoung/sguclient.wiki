@@ -172,6 +172,8 @@ opkg install 文件名
 1. 装SGUClient时遇到127错误：可以忽略。这个错误不影响使用。
 
 2. 安装时提示`incompatible with the architectures configured`：可能是选IPK文件时选错了架构；也可能是：如果使用修改过的OpenWrt固件，可能需要[修改etc/opkg.conf（点击跳转链接）](https://github.com/dafeiyoung/sguclient/wiki/%E4%BF%AE%E6%94%B9opkg.conf%E8%A7%A3%E5%86%B3incompatible-with-the-architectures-configured%E9%97%AE%E9%A2%98)才可以安装。
+3. 输入`sguclient`后提示`not found`：可能原因1，手抖打错字，例如打成了`sgucliient`（多了一个字母i）或者`sguClient`（大小写出错），总之建议你复制粘贴避免出错。可能原因2，并没有安装成功，自己去看报错信息吧，不要一股脑傻乎乎操作也不看结果。可能原因3，选错了架构的ipk文件。可能原因4，选错了C库版本的ipk文件，具体[点这里查看（点击跳转链接）](https://github.com/dafeiyoung/sguclient/wiki/%E5%85%B3%E4%BA%8EOpenWrt%E7%9A%84C%E9%93%BE%E6%8E%A5%E5%BA%93%E5%8F%98%E6%9B%B4%E5%AF%BC%E8%87%B4%E7%9A%84%E9%82%A3%E4%BA%9B%E4%BA%8B%E5%84%BF
+)。
 
 
 
