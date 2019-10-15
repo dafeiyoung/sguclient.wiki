@@ -29,7 +29,7 @@ _一点Tips： **推荐使用Atheros或Qualcomm处理器的路由器**（常见�
 _*请注意刷机之后，可能有端口乱序的问题！_
 
 ## 二. 获取SGUClient最新IPK安装包
-你可以在[SGUClient发布页面](https://github.com/dafeiyoung/sguclient/releases)取得最新的SGUClient IPK安装文件（推荐）。目前仅提供`ar71xx`和`ramips`两个架构的IPK，下载时请务必正确选择`对应你路由器硬件架构`以及`合适系统版本`的压缩包进行下载。举个例子，假如你是mt7620的处理器，就不要选择`ar71xx`架构的IPK压缩包，不然IPK是肯定装不上的。下载完之后对.zip压缩包解压，即可得到下面教程所需要的IPK文件。
+你可以在[SGUClient发布页面](https://github.com/dafeiyoung/sguclient/releases)取得最新的SGUClient IPK安装文件（推荐）。目前仅提供`ar71xx`和`ramips`两个架构的IPK，下载时请务必正确选择`对应你路由器硬件架构`以及`对应系统C库版本`的压缩包进行下载。举个例子，假如你是mt7620的处理器，就不要选择`ar71xx`架构的IPK压缩包，不然IPK是肯定装不上的。下载完之后对.zip压缩包解压，即可得到下面教程所需要的IPK文件。
 
 _当然如果你是老司机那你也可以自行编译（可选），请看[交叉编译SGUClient For OpenWrt](https://github.com/dafeiyoung/sguclient/wiki/%E4%BA%A4%E5%8F%89%E7%BC%96%E8%AF%91SGUClient-For-OpenWrt)。_
 
