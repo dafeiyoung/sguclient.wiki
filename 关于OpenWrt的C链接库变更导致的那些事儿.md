@@ -24,6 +24,6 @@ _提示：是`ls`，不是`1s`。实在看不清就复制粘贴吧。_
 # 输出2
 /lib/ld-uClibc-0.9.33.2.so  /lib/ld-uClibc.so.0
 ```
-显然，含有`musl`字样的（如`输出1`）即表明你当前的OpenWrt系统使用的是`musl`C库，你选择`musl`SDK编译的二进制文件（.ipk）即可；同理含有`uClibc`字样的（如`输出1`）即表明你当前的OpenWrt系统使用的是`uClibc`C库，你选择`uClibc`SDK编译的二进制文件（.ipk）即可。
+显然，含有`musl`字样的（如`输出1`）即表明你当前的OpenWrt系统使用的是`musl`C库，你选择`musl`SDK编译的二进制文件（.ipk）即可；同理含有`uClibc`字样的（如`输出2`）即表明你当前的OpenWrt系统使用的是`uClibc`C库，你选择`uClibc`SDK编译的二进制文件（.ipk）即可。
 
 讲完。
