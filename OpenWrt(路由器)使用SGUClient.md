@@ -1,7 +1,7 @@
 ## 概述
 此页面主要介绍OpenWrt路由器如何使用SGUClient进行拨号。
 
-请务必认真阅读。作者写这个wiki耗费近百个小时，已经耗尽心血写得尽量详细。请你尊重作者的劳动成果。
+请务必认真阅读。作者写这个wiki耗费近百个小时，已经耗尽心血写得尽量详细。请尊重作者的劳动成果。
 
 ## 买什么路由器
 
@@ -9,7 +9,7 @@
 
 一般来说，你在市面上购买的路由器都**不支持**运行OpenWrt。你家里好几年之前买的路由器大概率也不支持OpenWrt。
 
-能够运行OpenWRT的路由器往往具有以下特征：搭载Atheros、MTK或Qualcomm处理器，且RAM大于等于32MB，ROM（Flash）大于等于4MB。或者直接看[OpenWrt支持列表](https://openwrt.org/supported_devices)吧。
+如何快速简单判断你手头的路由器是否支持OpenWrt？你可以到百度搜索`路由器型号 openwrt`，例如`极路由1s openwrt`，如果能搜索到较多结果则大概率是支持刷OpenWrt的。或者直接看[OpenWrt支持列表](https://openwrt.org/supported_devices)吧。
 
 如果你是新手上路，为了省事，我建议你直接到某宝购买支持OpenWrt的成品路由器，花费在20元-100元不等。常见的支持OpenWrt的路由器有`斐讯k2`、`极路由1s`、`newifi mini`、`新路由3`等等，或者某宝搜索`openwrt路由器`寻找那些玩家硬改的路由器。
 
@@ -22,14 +22,14 @@ _一点Tips： **推荐使用Atheros或Qualcomm处理器的路由器**（常见�
 不推荐使用各种国内修改版的OpenWrt，因为SGUClient使用OpenWrt原版SDK进行编译，在修改版的OpenWrt上不一定可以得到很好很稳定的表现。
 另外，对于宿舍内上网，原版OpenWrt系统已经绰绰有余。原版OpenWrt的稳定性极好，适合长期稳定使用。
 
-如果路由器曾经安装过其他拨号器：请彻底删除其他拨号器，或者重刷固件后再安装SGUClient。改安装其他拨号器前亦应该如此。这是为了避免多个拨号器同时运行造成冲突。
+如果路由器曾经安装过其他拨号器：请彻底删除其他拨号器，或者重刷路由器固件后再安装SGUClient。改安装其他拨号器前亦应该如此。这是为了避免多个拨号器同时运行造成冲突。
 
-刷入OpenWrt的步骤，请自行上网百度对应型号的教程（推荐使用[Breed](http://www.right.com.cn/forum/thread-161906-1-1.html)刷入），这里不再赘述。
+刷入OpenWrt的步骤，每个机型都可能不一样，因此请自行上网搜索对应机型的教程，例如搜索`极路由1s openwrt`。往往都能得到较多结果。推荐使用[Breed](http://www.right.com.cn/forum/thread-161906-1-1.html)刷入，这里不再赘述。
 
 _*请注意刷机之后，可能有端口乱序的问题！_
 
 ## 二. 获取SGUClient最新IPK安装包
-你可以在[SGUClient发布页面](https://github.com/dafeiyoung/sguclient/releases)取得最新的SGUClient IPK安装文件（推荐）。目前仅提供`ar71xx`和`ramips`两个架构的IPK，下载时请务必正确选择`对应你路由器硬件架构`以及`对应系统C库版本`的压缩包进行下载。举个例子，假如你是mt7620的处理器，就不要选择`ar71xx`架构的IPK压缩包，不然IPK是肯定装不上的。下载完之后对.zip压缩包解压，即可得到下面教程所需要的IPK文件。
+你可以在[SGUClient发布页面](https://github.com/dafeiyoung/sguclient/releases)取得最新的SGUClient IPK安装文件（推荐）。目前仅提供`ar71xx`和`ramips`两个架构的IPK，下载时请务必正确选择`对应你路由器硬件架构`以及`对应系统C库版本`的压缩包进行下载（详情请认真看发布页面的说明）。下载完之后对.zip压缩包解压，即可得到下面教程所需要的IPK文件。
 
 _当然如果你是老司机那你也可以自行编译（可选），请看[交叉编译SGUClient For OpenWrt](https://github.com/dafeiyoung/sguclient/wiki/%E4%BA%A4%E5%8F%89%E7%BC%96%E8%AF%91SGUClient-For-OpenWrt)。_
 
@@ -37,7 +37,7 @@ _当然如果你是老司机那你也可以自行编译（可选），请看[交
 SGUClient不是什么`网络破解器`更不能解决`欠费`、`密码错误`等问题。再加上太多太多人实在不知道自己的网络账号密码是什么。所以，请你**在架设路由器之前，先在你的电脑上，使用官方拨号器拨号测试一下，确认真的可以拨号，真的可以上网。**<br>
 <br>
 <br>
-简单来说，就是将你的电脑打开、网线插上、填好IP地址，然后打开官方拨号器，**自己重新输入**内外网账号密码进行拨号测试（注意不是使用自动保存的账号密码，这就没意义了）。这是为了确保你真的是知道你的IP地址、账号密码是什么。以上操作请多重复几次，确保你的网络是稳定的。`把确认之后的IP和账号密码写下来，等一下要用。`
+详细来说，就是将你的电脑打开、网线插上、填好IP地址，然后打开官方拨号器，**自己重新输入**内外网账号密码进行拨号测试（注意不是使用自动保存的账号密码，这就没意义了）。这是为了确保你真的是知道你的IP地址、账号密码是什么。以上操作请多重复几次，确保你的网络是稳定的。`把确认之后的IP和账号密码写下来，等一下要用。`
 <br>还有请确认你真的是可以上网，并且**速度正常**（随便打开几个网页、测一下速这样的）。
 <br>
 <br>
@@ -55,11 +55,11 @@ SGUClient不是什么`网络破解器`更不能解决`欠费`、`密码错误`�
 以上常识请务必了解！
 
 ## 四. 连接路由器
-你需要一台运行Windows系统的PC，还有2根普通RJ45网线。
+你需要一台运行Windows系统的PC，还有2根RJ45接口的普通网线。
 <br>首先将PC，通过有线连接，或者WiFi连接等方式，连上路由器。
 <br>**请注意，如果通过有线方式连接路由器，那么PC应该接到路由器的LAN口。**
 <br>
-<br>至于路由器的WAN口，则应该用另一根网线接到宿舍墙上的网络插孔（在此之前请确认插孔是好的）。
+<br>至于路由器的WAN口，则应该用另一根网线接到宿舍墙上的网络插孔（在此之前请确认插孔是好的、可用的）。
 <br>全部接好之后，路由器应该只有2根网线和1根电源线连接。
 <br>
 <br>全部接好后，应该是下图这样子的。请留意图中红线（表示普通RJ45网线）及其说明文字。
@@ -70,7 +70,7 @@ SGUClient不是什么`网络破解器`更不能解决`欠费`、`密码错误`�
 <br>**另外请注意：路由器刷机后（尤其是刷不对应型号的固件后），可能会有端口乱序问题。表现为实际上的WAN口可能不再是原来的WAN口，实际上的LAN口可能不再是原来的LAN口。发现`拨号超时`时请自行确认端口，切勿盲目自信。**
 
 ## 五. 修改管理员密码（可选）
-部分固件（例如原版OpenWrt）需要手动修改管理员密码之后，才自动启用SSH。另外为了路由器的安全，也请你第一时间修改管理员密码（不建议和WiFi密码一样）。请打开192.168.1.1（路由器Web管理页面），然后按下图修改管理员密码。
+部分固件（例如原版OpenWrt）可能需要手动修改管理员密码之后，才会自动启用SSH。另外为了路由器的安全，也请你第一时间修改管理员密码（建议和WiFi密码**不一样**）。请用电脑浏览器打开192.168.1.1（路由器Web管理页面），然后按下图修改管理员密码。
 ![OpenWrt修改管理员密码](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_changepwd.png)
 修改完成之后，请务必点击`保存&应用`。以后的每一步操作都要点击这个，请注意，以后不再重复说明。<br>
 ![保存应用](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_apply.png)
@@ -93,7 +93,7 @@ SGUClient不是什么`网络破解器`更不能解决`欠费`、`密码错误`�
 ![OpenWrt设置内网网卡4](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces4.png)
 下图确保修改已经生效。<br>
 ![OpenWrt设置内网网卡5](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces5.png)
-提示：关于克隆MAC地址（即修改MAC地址）的极其重要说明
+额外提示：关于克隆MAC地址（即修改MAC地址）的极其重要说明
 
 1.部分固件可能需要手动重启路由器之后，克隆MAC地址才会生效。
 
@@ -124,18 +124,19 @@ _<br>**对于大多数情况：电信用户的外网账号一般是0751学号，
 ![设置静态路由](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupStaticRoutes.png)<br>
 ![设置静态路由2](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupStaticRoutes2.png)<br>
 
+请注意这里是易错环节。请再次看上面的文字说明并认真检查数据填写是否有误，填错可能会造成电信用户每23分钟掉线的故障。
+
 ## 十. 连接路由器终端
 使用`Putty`工具（P.S. 所有工具在QQ群里可以下载）连接路由器，按下图操作：<br>
 P.S. 开始之前，请确保电脑已经连上路由器。<br>
 ![Putty连接路由器](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty.png)<br>
 ![Putty连接路由器2](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty2.png)
 
-注意：下图输入密码时不会有任何提示符/占位符，请不要以为键盘坏了。你正常输入然后回车即可，不要纠结为什么没有密码占位符。
+注意：输入密码时不会有任何提示符/占位符，请不要以为键盘坏了。你正常输入然后回车即可，不要纠结为什么没有密码占位符。
 ![Putty连接路由器3](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty3.png)
 
 ## 十一. 上传IPK安装包到路由器
 使用`Winscp`工具将对应路由器处理器架构的IPK文件，传到路由器上。
-<br>请注意不要选错架构！
 <br>按下图的步骤上传文件。<br>
 P.S. 开始之前，请确保电脑已经连上路由器。<br>
 ![Winscp上传文件](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/winscp.png)<br>
@@ -171,8 +172,8 @@ opkg install 文件名
 
 1. 装SGUClient时遇到127错误：可以忽略。这个错误不影响使用。
 
-2. 安装时提示`incompatible with the architectures configured`：可能是选IPK文件时选错了架构；也可能是：如果使用修改过的OpenWrt固件，可能需要[修改etc/opkg.conf（点击跳转链接）](https://github.com/dafeiyoung/sguclient/wiki/%E4%BF%AE%E6%94%B9opkg.conf%E8%A7%A3%E5%86%B3incompatible-with-the-architectures-configured%E9%97%AE%E9%A2%98)才可以安装。
-3. 输入`sguclient`后提示`not found`：可能原因1，手抖打错字，例如打成了`sgucliient`（多了一个字母i）或者`sguClient`（大小写出错），总之建议你复制粘贴避免出错。可能原因2，并没有安装成功，自己去看报错信息吧，不要一股脑傻乎乎操作也不看结果。可能原因3，选错了架构的ipk文件。可能原因4，选错了C库版本的ipk文件，具体[点这里查看（点击跳转链接）](https://github.com/dafeiyoung/sguclient/wiki/%E5%85%B3%E4%BA%8EOpenWrt%E7%9A%84C%E9%93%BE%E6%8E%A5%E5%BA%93%E5%8F%98%E6%9B%B4%E5%AF%BC%E8%87%B4%E7%9A%84%E9%82%A3%E4%BA%9B%E4%BA%8B%E5%84%BF
+2. 安装时提示`incompatible with the architectures configured`：可能是选IPK文件时选错了架构，请回到[SGUClient发布页面](https://github.com/dafeiyoung/sguclient/releases)认真阅读文字并正确选择合适硬件架构的IPK安装包；也可能是：如果使用修改过的OpenWrt固件，可能需要[修改etc/opkg.conf（点击跳转链接查看教程）](https://github.com/dafeiyoung/sguclient/wiki/%E4%BF%AE%E6%94%B9opkg.conf%E8%A7%A3%E5%86%B3incompatible-with-the-architectures-configured%E9%97%AE%E9%A2%98)之后才可以安装。
+3. 输入`sguclient`后提示`not found`：可能原因1，手抖打错字，例如打成了`sgucliient`（多了一个字母i）或者`sguClient`（大小写出错），总之建议你复制粘贴避免出错。可能原因2，并没有安装成功，自己去看看安装途中的报错信息吧，不要一股脑傻乎乎操作也不看结果。可能原因3，选错了架构的ipk文件。可能原因4，选错了C库版本的ipk文件，具体[点这里查看（点击跳转链接）](https://github.com/dafeiyoung/sguclient/wiki/%E5%85%B3%E4%BA%8EOpenWrt%E7%9A%84C%E9%93%BE%E6%8E%A5%E5%BA%93%E5%8F%98%E6%9B%B4%E5%AF%BC%E8%87%B4%E7%9A%84%E9%82%A3%E4%BA%9B%E4%BA%8B%E5%84%BF
 )。
 
 
