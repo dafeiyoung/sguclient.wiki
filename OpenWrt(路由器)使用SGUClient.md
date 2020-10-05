@@ -205,7 +205,7 @@ ls
 opkg install 文件名
 ```
 ![Putty连接路由器5](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty5.png)<br>
-请注意SGUClient需要放在最后安装。<br>
+所有.ipk文件都需要安装；请注意SGUClient需要放在最后安装。<br>
 
 这个步骤常见的错误：
 
