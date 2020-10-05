@@ -130,7 +130,7 @@ SGUClient不是什么`网络破解器`更不能解决`欠费`、`密码错误`�
 <br>下图确保修改已经生效。
 <br>请认真在路由器里看清楚你改了之后的MAC地址修改有无生效，不要傻乎乎一股脑往下操作。若没生效就请看下面的`额外提示`。
 ![OpenWrt设置内网网卡5](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces5.png)
-额外提示：关于克隆MAC地址（即修改MAC地址）的极其重要说明
+<br>额外提示：关于克隆MAC地址（即修改MAC地址）的极其重要说明
 
 1.部分固件可能需要手动重启路由器之后，克隆MAC地址才会生效。
 
@@ -146,10 +146,10 @@ SGUClient不是什么`网络破解器`更不能解决`欠费`、`密码错误`�
 按下图，配置外网网卡。
 ![OpenWrt设置外网网卡](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces6.png)
 ![OpenWrt设置外网网卡2](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces7.png)
-填入外网账号密码。请确认无误后再填进去。如果有疑问请去弄清楚，不要瞎猜。尤其请不要照抄图中数据。
+<br>填入外网账号密码。请确认无误后再填进去。如果有疑问请去弄清楚，不要瞎猜。尤其请不要照抄图中数据。
 _<br>**对于大多数情况：电信用户的外网账号一般是0751学号，密码手机长号。移动用户外网账号一般是手机长号@139.gd，密码是用户设置的或默认密码512000。但是并不一定。所以，请以实际为准。如果你不知道，就去弄清楚，切勿瞎猜给自己造成麻烦。_
 ![OpenWrt设置外网网卡3](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces8.png)
-全部改好后，如下图。
+<br>全部改好后，如下图。
 ![OpenWrt设置外网网卡改好](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces9.png)
 
 ## 九. 配置静态路由规则
@@ -182,7 +182,7 @@ P.S. 开始之前，请确保电脑已经连上路由器。<br>
 ![Winscp上传文件2](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/winscp2.png)<br>
 ![Winscp上传文件3](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/winscp3.png)<br>
 ![Winscp上传文件4](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/winscp4.png)<br>
-下图错误可能会多次出现，但不影响使用。当每次遇到它时，点“确定”即可。
+下图错误可能会多次出现，但不影响使用。当每次遇到它时，点“确定”即可。<br>
 ![Winscp上传文件5](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/winscp5.png)<br>
 上传IPK文件<br>
 ![Winscp上传文件6](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/winscp6.png)<br>
@@ -217,7 +217,7 @@ opkg install 文件名
 
 
 
-装好后，敲入`sguclient`命令应该可以看到`Error: NO Username or Password promoted.`字符串，这表示SGUClient已经成功安装。
+装好后，敲入`sguclient`命令应该可以看到`Error: NO Username or Password promoted.`字符串，这表示SGUClient已经成功安装。<br>
 ![Putty连接路由器8](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty8.png)
 
 <br>确认IPK已经安装好，就可以使用`rm`命令删除IPK安装包了。
@@ -227,7 +227,7 @@ opkg install 文件名
 回到浏览器，按下图步骤可调出SGUClient LuCI配置页面。<br>
 <br>请严格按照图中说明进行配置。
 ![LuCI配置SGUClient](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupSGUClientLuCI.png)<br>
-配置完成就是下图这样的
+配置完成就是下图这样的<br>
 ![LuCI配置SGUClient2](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupSGUClientLuCI2.png)<br>
 <br>
 <br>
