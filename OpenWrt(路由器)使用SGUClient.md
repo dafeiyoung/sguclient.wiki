@@ -1,19 +1,53 @@
 ## 概述
 此页面主要介绍OpenWrt路由器如何使用SGUClient进行拨号。
 
+建议**事先通读教程全文**，看懂后再动手操作。
+
+不建议没读完就盲目操作，避免遗漏细节。
+
 请务必认真阅读。作者写这个wiki耗费近百个小时，已经耗尽心血写得尽量详细。请尊重作者的劳动成果。
+
+## 严肃警告
+- 仅可用于学习目的
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SGUClient及其有关资料仅可供韶关学院师生用于学习计算机网络知识、学习计算机编程知识的用途，其他任何用途均为不正常使用。由于不正常使用所导致的一切直接或间接后果及法律责任均由使用者自行承担，SGUClient作者不承担任何责任。
+- 禁止用于商业用途
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;特别指出禁止任何个人或团体将SGUClient或其有关资料用于商业目的。由此造成的后果与法律责任均与开发者、公众号持有者以及QQ群友无关！
+- 从未授权任何商业、推广活动
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**SGUClient是免费、开源软件，用户无需为其支付任何费用！**
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SGUClient的开发者从未授权任何形式的商业活动、推广活动，也不提供任何付费服务。一切与SGUClient有关的商业活动、推广活动（包括但不限于`收费代刷路由器`、`收费上门推广安装WiFi`等）均为不正常使用的行为。SGUClient开发者对这些不正常使用的行为不知情、不支持、不鼓励，也不会承担任何责任。你在参与这些不正常使用的行为中付出的代价（例如`跑路`、`金钱损失`、`隐私信息被盗泄露`、`封号`等）均与SGUClient开发者无关！
+- 不鼓励用于分享网络
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SGUClient的出发点是给韶关学院师生提供一些可供学习研究的编程资料，因此不鼓励利用SGUClient或其有关资料进行分享网络的行为（包括但不限于`开WiFi`、`多人合用一条宽带`等）。与他人分享网络可能是违规行为！
+- 抵制商业用途
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;窃取他人免费开源的劳动成果用于赚钱是不道德的行为；付费让别人代刷路由器是助纣为虐的行为，更是对自己的隐私安全不负责任的行为。
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`收费代刷路由器`、`收费上门推广安装WiFi`等高调作死行为只会加速得罪有关利益方，让别人尽快封杀SGUClient。哪天没得研究了就是你们这些人亲手造成的；
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;同时，这些代刷的路由器中会不会偷偷安插了木马软件用于`盗号`、`盗取隐私`、`窃取机密资料`等违法犯罪用途，谁也说不准。为了你自己的隐私安全，请勿轻信`收费代刷路由器`、`收费上门推广安装WiFi`等服务。
+
+<br>
+你必须完全阅读、理解并接受以上内容才可以继续使用SGUClient及其相关资料。
+
+如果你不明白或不接受以上内容，请勿使用SGUClient，并且立即将SGUClient及其相关资料从你的设备中移除。
 
 ## 买什么路由器
 
 首先，你需要一台可以刷OpenWrt操作系统的（无线）路由器。
 
-一般来说，你在市面上购买的路由器都**不支持**运行OpenWrt。你家里好几年之前买的路由器大概率也不支持OpenWrt。
+一般来说，你在市面上随便购买的路由器都**不支持**运行OpenWrt。你家里好几年之前买的路由器大概率也不支持OpenWrt。
 
 如何快速简单判断你手头的路由器是否支持OpenWrt？你可以到百度搜索`路由器型号 openwrt`，例如`极路由1s openwrt`，如果能搜索到较多结果则大概率是支持刷OpenWrt的。或者直接看[OpenWrt支持列表](https://openwrt.org/supported_devices)吧。
 
 如果你是新手上路，为了省事，我建议你直接到某宝购买支持OpenWrt的成品路由器，花费在20元-100元不等。常见的支持OpenWrt的路由器有`斐讯k2`、`极路由1s`、`newifi mini`、`新路由3`等等，或者某宝搜索`openwrt路由器`寻找那些玩家硬改的路由器。
 
-_一点Tips： **推荐使用Atheros或Qualcomm处理器的路由器**（常见于TP-LINK品牌需要硬改，某宝搜索“openwrt路由器”就可以找到），因为它们往往更加稳定。OpenWrt在MTK处理器上可能有诸多的不稳定情况。遇到不稳定的情况，请先思考一下是不是你的路由器（或者它的固件）有问题/不稳定（而不是第一时间怪罪SGUClient）。你可以试试换一个Atheros处理器的路由器（例如ar9341或ar9344处理器的路由器），并且给它刷上原版OpenWrt系统再进行测试。_
+_Tips 1： **推荐使用Atheros或Qualcomm处理器的路由器**（常见于TP-LINK品牌需要硬改，某宝搜索“openwrt路由器”就可以找到），因为它们往往更加稳定。OpenWrt在MTK处理器上可能有诸多的不稳定情况。遇到不稳定的情况，请先思考一下是不是你的路由器（或者它的固件）有问题/不稳定（而不是第一时间怪罪SGUClient）。你可以试试换一个Atheros处理器的路由器（例如ar9341或ar9344处理器的路由器），并且给它刷上原版OpenWrt系统再进行测试。_
+
+_Tips 2： **MTK路由器难以克隆MAC**： 使用MTK处理器的路由器（例如`极路由1s`等），克隆MAC地址通常难以成功。而电信网绑定了MAC地址。因此，如果你是MTK路由器而你又一定要克隆MAC地址，建议刷群公告的PandoraBox 17固件，然后使用群文件的`改编程器固件`方法进行克隆MAC地址。你应该在刷好固件之后立即进行此操作。_
 
 以上是笔者折腾了2年OpenWrt路由器的心得体会。仅供参考，希望能帮到你。
 
@@ -25,8 +59,6 @@ _一点Tips： **推荐使用Atheros或Qualcomm处理器的路由器**（常见�
 如果路由器曾经安装过其他拨号器：请彻底删除其他拨号器，或者重刷路由器固件后再安装SGUClient。改安装其他拨号器前亦应该如此。这是为了避免多个拨号器同时运行造成冲突。
 
 刷入OpenWrt的步骤，每个机型都可能不一样，因此请自行上网搜索对应机型的教程，例如搜索`极路由1s openwrt`。往往都能得到较多结果。推荐使用[Breed](http://www.right.com.cn/forum/thread-161906-1-1.html)刷入，这里不再赘述。
-
-_*请注意刷机之后，可能有端口乱序的问题！_
 
 ## 二. 获取SGUClient最新IPK安装包
 你可以在[SGUClient发布页面](https://github.com/dafeiyoung/sguclient/releases)取得最新的SGUClient IPK安装文件（推荐）。目前仅提供`ar71xx`和`ramips`两个架构的IPK，下载时请务必正确选择`对应你路由器硬件架构`以及`对应系统C库版本`的压缩包进行下载（详情请认真看发布页面的说明）。下载完之后对.zip压缩包解压，即可得到下面教程所需要的IPK文件。
@@ -87,11 +119,16 @@ SGUClient不是什么`网络破解器`更不能解决`欠费`、`密码错误`�
 请按照下图配置内网网卡。请记住你的内网网卡名字（和下图中的名称不一定一样，请不要照抄结果）。
 ![OpenWrt设置内网网卡](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces.png)
 ![OpenWrt设置内网网卡2](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces2.png)
-下图中正确填入你的内网IP地址（就是你拨号电脑的IP地址）。尤其请不要照抄图中数据。
+
+<br>下图中正确填入你的内网IP地址（就是你拨号电脑的IP地址）。尤其请不要照抄图中数据。
 ![OpenWrt设置内网网卡3](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces3.png)
-下图是克隆MAC地址（**移动用户可跳过此步**，但电信用户由于有绑定所以必须要克隆MAC）。请正确填入你拨号电脑的有线网卡的MAC地址。请注意是你拨号电脑的有线网卡的MAC地址。第一请确保数据是从你的拨号电脑上采集而来，而不是从其他电脑上采集来的。第二请确保是用来拨号的那个有线网卡，不要看错网卡。最后尤其请不要照抄图中数据。
+
+<br>下图是克隆MAC地址（**移动用户可跳过此步**，但电信用户由于有绑定所以必须要克隆MAC）。
+<br>请正确填入你拨号电脑的有线网卡的MAC地址。请注意是你拨号电脑的有线网卡的MAC地址。第一请确保数据是从你的拨号电脑上采集而来，而不是从其他电脑上采集来的。第二请确保是用来拨号的那个有线网卡，不要看错网卡。最后尤其请不要照抄图中数据。
 ![OpenWrt设置内网网卡4](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces4.png)
-下图确保修改已经生效。<br>
+
+<br>下图确保修改已经生效。
+<br>请认真在路由器里看清楚你改了之后的MAC地址修改有无生效，不要傻乎乎一股脑往下操作。若没生效就请看下面的`额外提示`。
 ![OpenWrt设置内网网卡5](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces5.png)
 额外提示：关于克隆MAC地址（即修改MAC地址）的极其重要说明
 
@@ -101,7 +138,7 @@ SGUClient不是什么`网络破解器`更不能解决`欠费`、`密码错误`�
 
 3.新版本（2017年）的Pandorabox固件可能无法克隆MAC地址：你可以试试修改编程器固件的办法，已确认100%可以改MAC（具体操作请看QQ群文件）。注意这个办法会带来MAC冲突的弊端，表现为你PC的有线网卡可能无法打开路由器。解决方式是请给你PC有线网卡克隆一个新的、与原来不一样的MAC地址，或者放弃有线网卡从而改用WiFi连接。
 
-4.新版本（2017年）的Pandorabox固件可能无法克隆MAC地址：如果你使用`ifconfig`改了MAC地址，这是可以生效的，但这会带来`不能访问内网`的Bug（原因不明，我鬼知道Pandorabox背地里干了什么）。表现为没有drcom心跳（从而导致电信网用户23分钟必定掉线一次的故障）、不能访问内网资源。
+4.新版本（2017年）的Pandorabox固件可能无法克隆MAC地址：如果你使用`ifconfig`改了MAC地址，这是可以生效的，但这会带来`不能访问内网`的Bug（原因不明）。使用`ifconfig`改了MAC地址必掉线，必掉线。
 
 5.总的来说，针对`新版本（2017年）的Pandorabox固件无法克隆MAC地址`的问题，我的建议是采用`说明3`的方法，但要看清注意事项。如果嫌麻烦，我建议你直接申请网管解绑。
 
@@ -125,6 +162,8 @@ _<br>**对于大多数情况：电信用户的外网账号一般是0751学号，
 ![设置静态路由2](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupStaticRoutes2.png)<br>
 
 请注意这里是易错环节。请再次看上面的文字说明并认真检查数据填写是否有误，填错可能会造成电信用户每23分钟掉线的故障。
+
+再再次提醒：注意这里是易错环节，弄错就掉线。掉线请先想想这个可能性。请格外留意：①`接口`应该选`WAN`，而不是`LAN`或者`WAN6`。②`子网掩码`应该是`255.255.0.0`，并不是`255.255.255.0`。③`网关地址`务必换成你实际的网关地址（一般是IP地址第四段改成254，但仅供参考）。
 
 ## 十. 连接路由器终端
 使用`Putty`工具（P.S. 所有工具在QQ群里可以下载）连接路由器，按下图操作：<br>
@@ -170,7 +209,7 @@ opkg install 文件名
 
 这个步骤常见的错误：
 
-1. 装SGUClient时遇到127错误：可以忽略。这个错误不影响使用。
+1. 装SGUClient时Putty提示`127 groups: not found`错误：可以忽略。这个错误不影响使用。
 
 2. 安装时提示`incompatible with the architectures configured`：可能是选IPK文件时选错了架构，请回到[SGUClient发布页面](https://github.com/dafeiyoung/sguclient/releases)认真阅读文字并正确选择合适硬件架构的IPK安装包；也可能是：如果使用修改过的OpenWrt固件，可能需要[修改etc/opkg.conf（点击跳转链接查看教程）](https://github.com/dafeiyoung/sguclient/wiki/%E4%BF%AE%E6%94%B9opkg.conf%E8%A7%A3%E5%86%B3incompatible-with-the-architectures-configured%E9%97%AE%E9%A2%98)之后才可以安装。
 3. 输入`sguclient`后提示`not found`：可能原因1，手抖打错字，例如打成了`sgucliient`（多了一个字母i）或者`sguClient`（大小写出错），总之建议你复制粘贴避免出错。可能原因2，并没有安装成功，自己去看看安装途中的报错信息吧，不要一股脑傻乎乎操作也不看结果。可能原因3，选错了架构的ipk文件。可能原因4，选错了C库版本的ipk文件，具体[点这里查看（点击跳转链接）](https://github.com/dafeiyoung/sguclient/wiki/%E5%85%B3%E4%BA%8EOpenWrt%E7%9A%84C%E9%93%BE%E6%8E%A5%E5%BA%93%E5%8F%98%E6%9B%B4%E5%AF%BC%E8%87%B4%E7%9A%84%E9%82%A3%E4%BA%9B%E4%BA%8B%E5%84%BF
