@@ -95,32 +95,12 @@ Collected errors:
 
 然后使用`putty`等虚拟终端软件连接openwrt终端，然后输入:
 ```
-opkg info | grep Architecture
+opkg info | grep Architecture | sort | uniq
 ```
 你会看到类似下面的输出（这只是一个例子，能理解吗）：
 ```
-Architecture: mipsel_24kec_dsp
-Architecture: mipsel_24kec_dsp
-Architecture: mipsel_24kec_dsp
-Architecture: mipsel_24kec_dsp
-Architecture: mipsel_24kec_dsp
 Architecture: all
 Architecture: mipsel_24kec_dsp
-Architecture: mipsel_24kec_dsp
-Architecture: mipsel_24kec_dsp
-Architecture: all
-Architecture: mipsel_24kec_dsp
-Architecture: mipsel_24kec_dsp
-Architecture: mipsel_24kec_dsp
-Architecture: mipsel_24kec_dsp
-Architecture: mipsel_24kec_dsp
-Architecture: mipsel_24kec_dsp
-Architecture: mipsel_24kec_dsp
-Architecture: all
-Architecture: mipsel_24kec_dsp
-Architecture: mipsel_24kec_dsp
-Architecture: mipsel_24kec_dsp
-...
 ```
 可以看到，当前openwrt系统里只有两种不同的软件架构。一种是`all`，另一种是`mipsel_24kec_dsp`。
 
