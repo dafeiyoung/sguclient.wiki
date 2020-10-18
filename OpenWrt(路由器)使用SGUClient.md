@@ -47,7 +47,7 @@
 
 _Tips 1： **推荐使用Atheros或Qualcomm处理器的路由器**（常见于TP-LINK品牌需要硬改，某宝搜索“openwrt路由器”就可以找到），因为它们往往更加稳定。OpenWrt在MTK处理器上可能有诸多的不稳定情况。遇到不稳定的情况，请先思考一下是不是你的路由器（或者它的固件）有问题/不稳定（而不是第一时间怪罪SGUClient）。你可以试试换一个Atheros处理器的路由器（例如ar9341或ar9344处理器的路由器），并且给它刷上原版OpenWrt系统再进行测试。_
 
-_Tips 2： **MTK路由器难以克隆MAC**： 使用MTK处理器的路由器（例如`极路由1s`等），克隆MAC地址通常难以成功。而电信网绑定了MAC地址。因此，如果你是MTK路由器而你又一定要克隆MAC地址，建议刷群公告的PandoraBox 17固件，然后使用群文件的`改编程器固件`方法进行克隆MAC地址。你应该在刷好固件之后立即进行此操作。_
+_Tips 2： **MTK路由器难以克隆MAC**： 使用MTK处理器的路由器（例如`极路由1s`等），克隆MAC地址通常难以成功。而电信网绑定了MAC地址。因此，如果你是MTK路由器而你又一定要克隆MAC地址，建议刷群公告的PandoraBox 17固件，然后使用群文件的`改编程器固件`方法进行克隆MAC地址。你应该在刷好固件之后立即进行此操作。再次提醒，如果要改MAC地址你应该在刷好固件之后立即修改。_
 
 以上是笔者折腾了2年OpenWrt路由器的心得体会。仅供参考，希望能帮到你。
 
@@ -150,7 +150,7 @@ SGUClient不是什么`网络破解器`更不能解决`欠费`、`密码错误`�
 _<br>**对于大多数情况：电信用户的外网账号一般是0751学号，密码手机长号。移动用户外网账号一般是手机长号@139.gd，密码是用户设置的或默认密码512000。但是并不一定。所以，请以实际为准。如果你不知道，就去弄清楚，切勿瞎猜给自己造成麻烦。_
 ![OpenWrt设置外网网卡3](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces8.png)
 <br>全部改好后，如下图。
-![OpenWrt设置外网网卡改好](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces9.png)
+<br>![OpenWrt设置外网网卡改好](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/op_setupInterfaces9.png)
 
 ## 九. 配置静态路由规则
 建议配置好静态路由规则，方便上内网。
@@ -205,7 +205,13 @@ ls
 opkg install 文件名
 ```
 ![Putty连接路由器5](https://raw.githubusercontent.com/wiki/dafeiyoung/sguclient/wiki-pictures/putty5.png)<br>
-所有.ipk文件都需要安装；请注意SGUClient需要放在最后安装。<br>
+请注意所有.ipk文件都需要安装；
+
+所有.ipk文件都需要安装。不要傻乎乎只装其中一个。
+
+再次提醒，所有.ipk文件都需要安装。请看清楚，请看清楚。
+
+请注意SGUClient需要放在最后安装。<br>
 
 这个步骤常见的错误：
 
